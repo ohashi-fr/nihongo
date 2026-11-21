@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "source": "Shinjuku Japanese Language Institute kanji workbook (photo of p. 50: 隹 / 宀 page, sheet 21)",
+    "kanjiNumbers": "349–356 — 8 kanji, continuing the existing 309–348 set",
+    "redRule": "red:true when ANY part of the word is printed in red (the key / tested vocabulary). Fully-black words are secondary (red:false).",
+    "readings": "kun = 訓読み (hiragana), on = 音読み (katakana), from the workbook's reading columns. [] = none shown.",
+    "grouping": "Grouped by the workbook's radical sections (red separator line). 誰 (言 radical) is printed in the 隹 section and kept there.",
+    "note": "Workbook typos fixed: 'move fward' → 'move forward', 'high level' → 'higher level', 'accomodation' → 'accommodation', 'relieve' → 'to feel relieved'."
+  },
+  "groups": [
+    {
+      "label": "Old bird",
+      "radical": "隹",
+      "kanji": [
+        { "number": 349, "kanji": "集", "kun": ["あつまる", "あつめる"], "on": ["シュウ"], "words": [
+          { "word": "集まる", "reading": "あつまる", "meaning": "to assemble, to gather", "red": true },
+          { "word": "集める", "reading": "あつめる", "meaning": "to collect, to gather", "red": true },
+          { "word": "集金する", "reading": "しゅうきんする", "meaning": "to collect money", "red": true },
+          { "word": "集団", "reading": "しゅうだん", "meaning": "group", "red": false }
+        ] },
+        { "number": 350, "kanji": "進", "kun": ["すすむ", "すすめる"], "on": ["シン"], "words": [
+          { "word": "進む", "reading": "すすむ", "meaning": "to advance, to move on", "red": true },
+          { "word": "進める", "reading": "すすめる", "meaning": "to advance, to move forward", "red": true },
+          { "word": "進学する", "reading": "しんがくする", "meaning": "to go on to a school of a higher level", "red": true },
+          { "word": "進化する", "reading": "しんかする", "meaning": "to evolve", "red": false }
+        ] },
+        { "number": 351, "kanji": "誰", "kun": ["だれ"], "on": [], "words": [
+          { "word": "誰", "reading": "だれ", "meaning": "who", "red": true }
+        ] }
+      ]
+    },
+    {
+      "label": "Roof",
+      "radical": "宀",
+      "kanji": [
+        { "number": 352, "kanji": "安", "kun": ["やすい"], "on": ["アン"], "words": [
+          { "word": "安い", "reading": "やすい", "meaning": "cheap", "red": true },
+          { "word": "安心する", "reading": "あんしんする", "meaning": "to feel relieved", "red": true },
+          { "word": "安全", "reading": "あんぜん", "meaning": "safe", "red": true }
+        ] },
+        { "number": 353, "kanji": "客", "kun": [], "on": ["キャク", "カク"], "words": [
+          { "word": "客", "reading": "きゃく", "meaning": "guest, customer", "red": true },
+          { "word": "乗客", "reading": "じょうきゃく", "meaning": "passenger", "red": false }
+        ] },
+        { "number": 354, "kanji": "寝", "kun": ["ねる"], "on": ["シン"], "words": [
+          { "word": "寝る", "reading": "ねる", "meaning": "to sleep", "red": true },
+          { "word": "昼寝する", "reading": "ひるねする", "meaning": "to have an afternoon nap", "red": false },
+          { "word": "寝室", "reading": "しんしつ", "meaning": "bedroom", "red": true }
+        ] },
+        { "number": 355, "kanji": "宿", "kun": ["やど", "やどる"], "on": ["シュク"], "words": [
+          { "word": "宿", "reading": "やど", "meaning": "accommodation", "red": true },
+          { "word": "雨宿りする", "reading": "あまやどりする", "meaning": "to take shelter from rain", "red": false },
+          { "word": "宿題", "reading": "しゅくだい", "meaning": "homework", "red": true },
+          { "word": "宿泊する", "reading": "しゅくはくする", "meaning": "to stay the night", "red": false }
+        ] },
+        { "number": 356, "kanji": "寒", "kun": ["さむい"], "on": ["カン"], "words": [
+          { "word": "寒い", "reading": "さむい", "meaning": "cold", "red": true },
+          { "word": "寒さ", "reading": "さむさ", "meaning": "cold, coldness", "red": false },
+          { "word": "防寒具", "reading": "ぼうかんぐ", "meaning": "protection against the cold", "red": true }
+        ] }
+      ]
+    }
+  ]
+}
