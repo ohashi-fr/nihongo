@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+// Reads supabase/data/kanji-357-411.json and writes
+// supabase/seed_kanji_batch8.sql (7 levels, 55 kanji — workbook numbers
+// 357–411). Mirrors seed_kanji_batch7.sql.
+//
+//   node scripts/generate_kanji_batch8_seed.mjs
+//
+// The workbook JSON has no per-kanji `meanings`, and gives kun'yomi
+// without the dot notation the app uses (see supabase/fix_kunyomi.sql),
+// so both are supplied below. The script aborts if a dotted reading
+// doesn't match the JSON once the dot is removed.
+
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "..");
+const INPUT = resolve(root, "supabase/data/kanji-357-411.json");
+const OUTPUT = resolve(root, "supabase/seed_kanji_batch8.sql");
+
+const FIRST_ORDER_INDEX = 33; // batch7 ends at 32; aggregates sit at 97/98.
+const PREV_TOTAL = 261;
+
+// number → meanings (authored here; not in the workbook JSON).
+const MEANINGS = {
+  357: ["grass", "herb"], 358: ["flower"], 359: ["tea"], 360: ["England", "excellent"],
+  361: ["to fall", "to drop"], 362: ["load", "luggage"], 363: ["shop", "store"], 364: ["wide", "broad"],
+  365: ["health", "peace"], 366: ["to sit", "seat"], 367: ["floor", "storey", "stairs"], 368: ["steep", "danger"],
+  369: ["role", "service"], 370: ["to gain", "advantage"], 371: ["autumn"], 372: ["tax"],
+  373: ["to be in trouble"], 374: ["hard", "firm"], 375: ["garden", "park"], 376: ["family", "tribe"],
+  377: ["both"], 378: ["parent", "intimate"], 379: ["master", "main"], 380: ["wife"],
+  381: ["interior", "deep inside"], 382: ["woman", "wife"], 383: ["daughter"], 384: ["breath"],
+  385: ["grandchild"], 386: ["capital", "metropolis"], 387: ["road", "way"], 388: ["urban prefecture", "government office"],
+  389: ["prefecture"], 390: ["city", "market"], 391: ["ward", "district"], 392: ["block (of a town)", "counter"],
+  393: ["number", "issue"], 394: ["capital"], 395: ["Mr./Ms. (honorific)", "manner"], 396: ["west"],
+  397: ["south"], 398: ["to reflect", "to project"], 399: ["picture", "stroke", "plan"], 400: ["building", "hall"],
+  401: ["to consume (eat, drink, smoke)"], 402: ["public", "official"], 403: ["sky", "empty"], 404: ["harbor", "port"],
+  405: ["mail"], 406: ["map", "drawing", "to plan"], 407: ["spirit", "mind", "air"], 408: ["same"],
+  409: ["profit", "advantage"], 410: ["not", "un-"], 411: ["quiet"],
+};
+
+// number → kun'yomi in dictionary dot notation (reading.okurigana).
+const KUN_DOT = {
+  357: ["くさ"], 358: ["はな"], 359: [], 360: [],
+  361: ["お.ちる", "お.とす"], 362: ["に"], 363: ["みせ"], 364: ["ひろ.い"],
+  365: [], 366: ["すわ.る"], 367: [], 368: ["けわ.しい"],
+  369: [], 370: ["え.る"], 371: ["あき"], 372: [],
+  373: ["こま.る"], 374: ["かた.い"], 375: ["その"], 376: [],
+  377: [], 378: ["おや", "した.しい"], 379: ["ぬし", "おも"], 380: ["つま"],
+  381: ["おく"], 382: [], 383: ["むすめ"], 384: ["いき"],
+  385: ["まご"], 386: ["みやこ"], 387: ["みち"], 388: [],
+  389: [], 390: ["いち"], 391: [], 392: [],
+  393: [], 394: [], 395: ["さま"], 396: ["にし"],
+  397: ["みなみ"], 398: ["うつ.る", "うつ.す", "は.える"], 399: [], 400: ["やかた"],
+  401: [], 402: ["おおやけ"], 403: ["そら", "あ.く", "あ.ける"], 404: ["みなと"],
+  405: [], 406: ["はか.る"], 407: [], 408: ["おな.じ"],
+  409: ["き.く"], 410: [], 411: ["しず.か"],
+};
+
+const toHiragana = (s) =>
+  s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+
+const sqlString = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+
+function cardJson(k) {
+  const meanings = MEANINGS[k.number];
+  const kun = KUN_DOT[k.number];
+  if (!meanings) throw new Error(`No meanings for ${k.number} ${k.kanji}`);
+  if (!kun) throw new Error(`No dotted kun for ${k.number} ${k.kanji}`);
+  const plain = kun.map((r) => r.replace(".", ""));
+  if (JSON.stringify(plain) !== JSON.stringify(k.kun)) {
+    throw new Error(
+      `kun mismatch for ${k.number} ${k.kanji}: ${JSON.stringify(plain)} vs ${JSON.stringify(k.kun)}`
+    );
+  }
+  return JSON.stringify({
+    kanji: k.kanji,
+    meanings,
+    kunyomi: kun,
+    onyomi: k.on.map(toHiragana),
+    card_type: "kanji_flashcard",
+    // `red` only when true: absent = secondary word (same as existing cards).
+    examples: k.words.map((w) => ({
+      word: w.word,
+      reading: w.reading,
+      meaning: w.meaning,
+      ...(w.red ? { red: true } : {}),
+    })),
+  });
+}
+
+const src = JSON.parse(await readFile(INPUT, "utf8"));
+const levels = src.groups.map((g, i) => ({
+  name: `${g.label} (${g.radical})`,
+  order: FIRST_ORDER_INDEX + i,
+  kanji: g.kanji,
+}));
+const total = levels.reduce((n, l) => n + l.kanji.length, 0);
+
+let out = `-- =========================================================
+-- Nihongo — Kanji module seed, batch 8
+-- Adds ${levels.length} radical-grouped levels (${total} kanji, workbook numbers
+-- 357–411) on top of seed_kanji_batch7.sql, bringing the module to
+-- ${PREV_TOTAL + total} kanji total. GENERATED by scripts/generate_kanji_batch8_seed.mjs
+-- from supabase/data/kanji-357-411.json — edit those, not this file.
+--
+-- Examples carry an optional "red": true flag = priority (tested)
+-- vocabulary; absent = secondary word. Idempotent: each level is
+-- created only if missing, its cards seeded only if it has none.
+--
+-- The aggregate level (order_index 98, "All kanji - Review") is virtual
+-- and pools cards at request time, so these levels join it automatically.
+-- =========================================================
+
+with m as (select id from modules where slug = 'kanji')
+insert into module_levels (module_id, name, order_index, script)
+select m.id, lv_name, lv_order, 'none' from m
+cross join (values
+${levels.map((l) => `  (${sqlString(l.name)}, ${l.order})`).join(",\n")}
+) as v(lv_name, lv_order)
+where not exists (
+  select 1 from module_levels lv
+  where lv.module_id = (select id from m) and lv.name = lv_name
+);
+`;
+
+for (const l of levels) {
+  out += `
+-- ─── Level ${l.order} — ${l.name} (${l.kanji.length}) ${"─".repeat(8)}
+with lv as (
+  select lv.id from module_levels lv
+  join modules m on m.id = lv.module_id
+  where m.slug = 'kanji' and lv.name = ${sqlString(l.name)}
+),
+do_seed as (select id from lv where not exists (select 1 from cards c where c.level_id = lv.id))
+insert into cards (level_id, fields)
+select ds.id, fld::jsonb from do_seed ds
+cross join (values
+${l.kanji.map((k) => `  (${sqlString(cardJson(k))})`).join(",\n")}
+) as v(fld);
+`;
+}
+
+out += `
+-- =========================================================
+-- Module description bump (${PREV_TOTAL} → ${PREV_TOTAL + total} kanji)
+-- =========================================================
+update modules
+set description = 'Learn the ${PREV_TOTAL + total} basic kanji — readings, meanings, and writing.'
+where slug = 'kanji';
+
+-- =========================================================
+-- Sanity check
+-- =========================================================
+select lv.order_index, lv.name, count(c.id) as cards
+from module_levels lv
+join modules m on m.id = lv.module_id
+left join cards c on c.level_id = lv.id
+where m.slug = 'kanji'
+group by lv.order_index, lv.name
+order by lv.order_index;
+`;
+
+await writeFile(OUTPUT, out, "utf8");
+console.log(`Wrote ${OUTPUT}: ${levels.length} levels, ${total} kanji.`);

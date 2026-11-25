@@ -1,0 +1,1695 @@
+{
+  "meta": {
+    "source": "Shinjuku Japanese Language Institute kanji workbook (photos of pp. 51–56: 艹 / 广, sheet 23 阝・彳・禾・囗, 家族, 住所, 方角, 場所, なにで名詞 pages)",
+    "kanjiNumbers": "357–411 — 55 kanji, continuing the existing 349–356 set",
+    "redRule": "red:true when ANY part of the word is printed in red (the key / tested vocabulary). Fully-black words are secondary (red:false).",
+    "readings": "kun = 訓読み (hiragana), on = 音読み (katakana), from the workbook's reading columns. [] = none shown.",
+    "grouping": "Grouped by the workbook's radical/theme sections. The small 阝・彳・禾・囗 sections (2-3 kanji each) are merged into one level; 方角 (西南) is merged with 場所.",
+    "note": "Glosses lightly fixed/supplied: 落第する ('fall' → 'fail'), 都道府県 and 様子 (no/cut-off gloss in the workbook), 正座, 映る, 奥さん. 主 kun おもな is stored as おも (な is the adjectival suffix)."
+  },
+  "groups": [
+    {
+      "label": "Grass",
+      "radical": "艹",
+      "kanji": [
+        {
+          "number": 357,
+          "kanji": "草",
+          "kun": [
+            "くさ"
+          ],
+          "on": [
+            "ソウ"
+          ],
+          "words": [
+            {
+              "word": "草",
+              "reading": "くさ",
+              "meaning": "grass, herb",
+              "red": true
+            },
+            {
+              "word": "海草",
+              "reading": "かいそう",
+              "meaning": "seaweed",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 358,
+          "kanji": "花",
+          "kun": [
+            "はな"
+          ],
+          "on": [
+            "カ"
+          ],
+          "words": [
+            {
+              "word": "花",
+              "reading": "はな",
+              "meaning": "flower",
+              "red": true
+            },
+            {
+              "word": "花火",
+              "reading": "はなび",
+              "meaning": "fireworks",
+              "red": true
+            },
+            {
+              "word": "花瓶",
+              "reading": "かびん",
+              "meaning": "vase",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 359,
+          "kanji": "茶",
+          "kun": [],
+          "on": [
+            "チャ",
+            "サ"
+          ],
+          "words": [
+            {
+              "word": "お茶",
+              "reading": "おちゃ",
+              "meaning": "tea",
+              "red": true
+            },
+            {
+              "word": "紅茶",
+              "reading": "こうちゃ",
+              "meaning": "black tea",
+              "red": false
+            },
+            {
+              "word": "茶道",
+              "reading": "さどう",
+              "meaning": "tea ceremony",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 360,
+          "kanji": "英",
+          "kun": [],
+          "on": [
+            "エイ"
+          ],
+          "words": [
+            {
+              "word": "英語",
+              "reading": "えいご",
+              "meaning": "English",
+              "red": true
+            },
+            {
+              "word": "英国",
+              "reading": "えいこく",
+              "meaning": "England",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 361,
+          "kanji": "落",
+          "kun": [
+            "おちる",
+            "おとす"
+          ],
+          "on": [
+            "ラク"
+          ],
+          "words": [
+            {
+              "word": "落ちる",
+              "reading": "おちる",
+              "meaning": "to fall",
+              "red": true
+            },
+            {
+              "word": "落とす",
+              "reading": "おとす",
+              "meaning": "to drop",
+              "red": true
+            },
+            {
+              "word": "落第する",
+              "reading": "らくだいする",
+              "meaning": "to fail an examination",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 362,
+          "kanji": "荷",
+          "kun": [
+            "に"
+          ],
+          "on": [
+            "カ"
+          ],
+          "words": [
+            {
+              "word": "荷物",
+              "reading": "にもつ",
+              "meaning": "package, luggage",
+              "red": true
+            },
+            {
+              "word": "荷造りする",
+              "reading": "にづくりする",
+              "meaning": "to pack",
+              "red": false
+            },
+            {
+              "word": "入荷する",
+              "reading": "にゅうかする",
+              "meaning": "to receive goods",
+              "red": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Shelter",
+      "radical": "广",
+      "kanji": [
+        {
+          "number": 363,
+          "kanji": "店",
+          "kun": [
+            "みせ"
+          ],
+          "on": [
+            "テン"
+          ],
+          "words": [
+            {
+              "word": "店",
+              "reading": "みせ",
+              "meaning": "shop",
+              "red": true
+            },
+            {
+              "word": "店員",
+              "reading": "てんいん",
+              "meaning": "store clerk",
+              "red": true
+            },
+            {
+              "word": "開店する",
+              "reading": "かいてんする",
+              "meaning": "to open a store",
+              "red": false
+            },
+            {
+              "word": "閉店",
+              "reading": "へいてん",
+              "meaning": "closing a store",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 364,
+          "kanji": "広",
+          "kun": [
+            "ひろい"
+          ],
+          "on": [
+            "コウ"
+          ],
+          "words": [
+            {
+              "word": "広い",
+              "reading": "ひろい",
+              "meaning": "wide",
+              "red": true
+            },
+            {
+              "word": "広告",
+              "reading": "こうこく",
+              "meaning": "advertisement",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 365,
+          "kanji": "康",
+          "kun": [],
+          "on": [
+            "コウ"
+          ],
+          "words": [
+            {
+              "word": "健康",
+              "reading": "けんこう",
+              "meaning": "health",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 366,
+          "kanji": "座",
+          "kun": [
+            "すわる"
+          ],
+          "on": [
+            "ザ"
+          ],
+          "words": [
+            {
+              "word": "座る",
+              "reading": "すわる",
+              "meaning": "to sit",
+              "red": true
+            },
+            {
+              "word": "座席",
+              "reading": "ざせき",
+              "meaning": "seat",
+              "red": true
+            },
+            {
+              "word": "正座",
+              "reading": "せいざ",
+              "meaning": "sitting up straight (formal kneeling)",
+              "red": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Hills, steps, grain & enclosures",
+      "radical": "阝・彳・禾・囗",
+      "kanji": [
+        {
+          "number": 367,
+          "kanji": "階",
+          "kun": [],
+          "on": [
+            "カイ"
+          ],
+          "words": [
+            {
+              "word": "階段",
+              "reading": "かいだん",
+              "meaning": "stairs",
+              "red": true
+            },
+            {
+              "word": "～階",
+              "reading": "～かい",
+              "meaning": "counter for floors (一階, 二階)",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 368,
+          "kanji": "険",
+          "kun": [
+            "けわしい"
+          ],
+          "on": [
+            "ケン"
+          ],
+          "words": [
+            {
+              "word": "険しい",
+              "reading": "けわしい",
+              "meaning": "steep, severe",
+              "red": true
+            },
+            {
+              "word": "危険",
+              "reading": "きけん",
+              "meaning": "danger, peril",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 369,
+          "kanji": "役",
+          "kun": [],
+          "on": [
+            "ヤク",
+            "エキ"
+          ],
+          "words": [
+            {
+              "word": "区役所",
+              "reading": "くやくしょ",
+              "meaning": "ward office",
+              "red": true
+            },
+            {
+              "word": "役",
+              "reading": "やく",
+              "meaning": "role",
+              "red": false
+            },
+            {
+              "word": "役に立つ",
+              "reading": "やくにたつ",
+              "meaning": "useful",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 370,
+          "kanji": "得",
+          "kun": [
+            "える"
+          ],
+          "on": [
+            "トク"
+          ],
+          "words": [
+            {
+              "word": "得る",
+              "reading": "える",
+              "meaning": "to get, to gain",
+              "red": true
+            },
+            {
+              "word": "得意",
+              "reading": "とくい",
+              "meaning": "to be good at",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 371,
+          "kanji": "秋",
+          "kun": [
+            "あき"
+          ],
+          "on": [
+            "シュウ"
+          ],
+          "words": [
+            {
+              "word": "秋",
+              "reading": "あき",
+              "meaning": "autumn",
+              "red": true
+            },
+            {
+              "word": "秋分の日",
+              "reading": "しゅうぶんのひ",
+              "meaning": "the autumnal equinox",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 372,
+          "kanji": "税",
+          "kun": [],
+          "on": [
+            "ゼイ"
+          ],
+          "words": [
+            {
+              "word": "税",
+              "reading": "ぜい",
+              "meaning": "tax",
+              "red": true
+            },
+            {
+              "word": "消費税",
+              "reading": "しょうひぜい",
+              "meaning": "consumption tax",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 373,
+          "kanji": "困",
+          "kun": [
+            "こまる"
+          ],
+          "on": [
+            "コン"
+          ],
+          "words": [
+            {
+              "word": "困る",
+              "reading": "こまる",
+              "meaning": "to be in trouble",
+              "red": true
+            },
+            {
+              "word": "困難",
+              "reading": "こんなん",
+              "meaning": "difficulty, difficult",
+              "red": true
+            },
+            {
+              "word": "貧困",
+              "reading": "ひんこん",
+              "meaning": "poverty",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 374,
+          "kanji": "固",
+          "kun": [
+            "かたい"
+          ],
+          "on": [
+            "コ"
+          ],
+          "words": [
+            {
+              "word": "固い",
+              "reading": "かたい",
+              "meaning": "hard, tight",
+              "red": true
+            },
+            {
+              "word": "頑固",
+              "reading": "がんこ",
+              "meaning": "stubborn, obstinate",
+              "red": true
+            },
+            {
+              "word": "固定する",
+              "reading": "こていする",
+              "meaning": "to fix",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 375,
+          "kanji": "園",
+          "kun": [
+            "その"
+          ],
+          "on": [
+            "エン"
+          ],
+          "words": [
+            {
+              "word": "花園",
+              "reading": "はなぞの",
+              "meaning": "flower garden",
+              "red": false
+            },
+            {
+              "word": "公園",
+              "reading": "こうえん",
+              "meaning": "park",
+              "red": true
+            },
+            {
+              "word": "動物園",
+              "reading": "どうぶつえん",
+              "meaning": "zoo",
+              "red": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Family",
+      "radical": "家族",
+      "kanji": [
+        {
+          "number": 376,
+          "kanji": "族",
+          "kun": [],
+          "on": [
+            "ゾク"
+          ],
+          "words": [
+            {
+              "word": "家族",
+              "reading": "かぞく",
+              "meaning": "family",
+              "red": true
+            },
+            {
+              "word": "民族",
+              "reading": "みんぞく",
+              "meaning": "race, people",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 377,
+          "kanji": "両",
+          "kun": [],
+          "on": [
+            "リョウ"
+          ],
+          "words": [
+            {
+              "word": "両親",
+              "reading": "りょうしん",
+              "meaning": "parents",
+              "red": true
+            },
+            {
+              "word": "両手",
+              "reading": "りょうて",
+              "meaning": "both hands",
+              "red": false
+            },
+            {
+              "word": "両替する",
+              "reading": "りょうがえする",
+              "meaning": "to exchange currency",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 378,
+          "kanji": "親",
+          "kun": [
+            "おや",
+            "したしい"
+          ],
+          "on": [
+            "シン"
+          ],
+          "words": [
+            {
+              "word": "親",
+              "reading": "おや",
+              "meaning": "parent",
+              "red": true
+            },
+            {
+              "word": "父親",
+              "reading": "ちちおや",
+              "meaning": "father",
+              "red": true
+            },
+            {
+              "word": "母親",
+              "reading": "ははおや",
+              "meaning": "mother",
+              "red": true
+            },
+            {
+              "word": "親しい",
+              "reading": "したしい",
+              "meaning": "intimate, friendly",
+              "red": false
+            },
+            {
+              "word": "親切",
+              "reading": "しんせつ",
+              "meaning": "kind",
+              "red": true
+            },
+            {
+              "word": "親友",
+              "reading": "しんゆう",
+              "meaning": "close friend",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 379,
+          "kanji": "主",
+          "kun": [
+            "ぬし",
+            "おも"
+          ],
+          "on": [
+            "シュ"
+          ],
+          "words": [
+            {
+              "word": "持ち主",
+              "reading": "もちぬし",
+              "meaning": "owner",
+              "red": true
+            },
+            {
+              "word": "主な",
+              "reading": "おもな",
+              "meaning": "chief, main",
+              "red": false
+            },
+            {
+              "word": "主人",
+              "reading": "しゅじん",
+              "meaning": "master, one's husband",
+              "red": true
+            },
+            {
+              "word": "主食",
+              "reading": "しゅしょく",
+              "meaning": "the staple food",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 380,
+          "kanji": "妻",
+          "kun": [
+            "つま"
+          ],
+          "on": [
+            "サイ"
+          ],
+          "words": [
+            {
+              "word": "妻",
+              "reading": "つま",
+              "meaning": "one's wife",
+              "red": true
+            },
+            {
+              "word": "夫妻",
+              "reading": "ふさい",
+              "meaning": "couple",
+              "red": true
+            },
+            {
+              "word": "妻子",
+              "reading": "さいし",
+              "meaning": "one's wife and children",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 381,
+          "kanji": "奥",
+          "kun": [
+            "おく"
+          ],
+          "on": [],
+          "words": [
+            {
+              "word": "奥さん",
+              "reading": "おくさん",
+              "meaning": "someone's wife, madam",
+              "red": true
+            },
+            {
+              "word": "奥",
+              "reading": "おく",
+              "meaning": "deep inside",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 382,
+          "kanji": "婦",
+          "kun": [],
+          "on": [
+            "フ"
+          ],
+          "words": [
+            {
+              "word": "夫婦",
+              "reading": "ふうふ",
+              "meaning": "married couple",
+              "red": true
+            },
+            {
+              "word": "主婦",
+              "reading": "しゅふ",
+              "meaning": "housewife",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 383,
+          "kanji": "娘",
+          "kun": [
+            "むすめ"
+          ],
+          "on": [],
+          "words": [
+            {
+              "word": "娘",
+              "reading": "むすめ",
+              "meaning": "daughter",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 384,
+          "kanji": "息",
+          "kun": [
+            "いき"
+          ],
+          "on": [
+            "ソク"
+          ],
+          "words": [
+            {
+              "word": "息",
+              "reading": "いき",
+              "meaning": "breath",
+              "red": true
+            },
+            {
+              "word": "ため息",
+              "reading": "ためいき",
+              "meaning": "sigh",
+              "red": false
+            },
+            {
+              "word": "息子",
+              "reading": "むすこ",
+              "meaning": "son",
+              "red": true
+            },
+            {
+              "word": "休息",
+              "reading": "きゅうそく",
+              "meaning": "rest",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 385,
+          "kanji": "孫",
+          "kun": [
+            "まご"
+          ],
+          "on": [
+            "ソン"
+          ],
+          "words": [
+            {
+              "word": "孫",
+              "reading": "まご",
+              "meaning": "grandchild",
+              "red": true
+            },
+            {
+              "word": "子孫",
+              "reading": "しそん",
+              "meaning": "descendant",
+              "red": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Address",
+      "radical": "住所",
+      "kanji": [
+        {
+          "number": 386,
+          "kanji": "都",
+          "kun": [
+            "みやこ"
+          ],
+          "on": [
+            "ト",
+            "ツ"
+          ],
+          "words": [
+            {
+              "word": "都",
+              "reading": "みやこ",
+              "meaning": "capital",
+              "red": true
+            },
+            {
+              "word": "東京都",
+              "reading": "とうきょうと",
+              "meaning": "Tokyo (Metropolis)",
+              "red": true
+            },
+            {
+              "word": "首都",
+              "reading": "しゅと",
+              "meaning": "capital",
+              "red": true
+            },
+            {
+              "word": "都会",
+              "reading": "とかい",
+              "meaning": "urban area",
+              "red": false
+            },
+            {
+              "word": "都合",
+              "reading": "つごう",
+              "meaning": "convenience",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 387,
+          "kanji": "道",
+          "kun": [
+            "みち"
+          ],
+          "on": [
+            "ドウ"
+          ],
+          "words": [
+            {
+              "word": "道",
+              "reading": "みち",
+              "meaning": "way, street",
+              "red": true
+            },
+            {
+              "word": "北海道",
+              "reading": "ほっかいどう",
+              "meaning": "Hokkaido",
+              "red": true
+            },
+            {
+              "word": "歩道",
+              "reading": "ほどう",
+              "meaning": "sidewalk",
+              "red": false
+            },
+            {
+              "word": "道路",
+              "reading": "どうろ",
+              "meaning": "road, street",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 388,
+          "kanji": "府",
+          "kun": [],
+          "on": [
+            "フ"
+          ],
+          "words": [
+            {
+              "word": "大阪府",
+              "reading": "おおさかふ",
+              "meaning": "Osaka Prefecture",
+              "red": true
+            },
+            {
+              "word": "京都府",
+              "reading": "きょうとふ",
+              "meaning": "Kyoto Prefecture",
+              "red": true
+            },
+            {
+              "word": "政府",
+              "reading": "せいふ",
+              "meaning": "the government",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 389,
+          "kanji": "県",
+          "kun": [],
+          "on": [
+            "ケン"
+          ],
+          "words": [
+            {
+              "word": "千葉県",
+              "reading": "ちばけん",
+              "meaning": "Chiba Prefecture",
+              "red": true
+            },
+            {
+              "word": "都道府県",
+              "reading": "とどうふけん",
+              "meaning": "the prefectures of Japan",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 390,
+          "kanji": "市",
+          "kun": [
+            "いち"
+          ],
+          "on": [
+            "シ"
+          ],
+          "words": [
+            {
+              "word": "市場",
+              "reading": "いちば",
+              "meaning": "market",
+              "red": true
+            },
+            {
+              "word": "朝市",
+              "reading": "あさいち",
+              "meaning": "morning market",
+              "red": false
+            },
+            {
+              "word": "市役所",
+              "reading": "しやくしょ",
+              "meaning": "city hall",
+              "red": true
+            },
+            {
+              "word": "市民",
+              "reading": "しみん",
+              "meaning": "citizen",
+              "red": false
+            },
+            {
+              "word": "横浜市",
+              "reading": "よこはまし",
+              "meaning": "Yokohama City",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 391,
+          "kanji": "区",
+          "kun": [],
+          "on": [
+            "ク"
+          ],
+          "words": [
+            {
+              "word": "区役所",
+              "reading": "くやくしょ",
+              "meaning": "ward office",
+              "red": true
+            },
+            {
+              "word": "新宿区",
+              "reading": "しんじゅくく",
+              "meaning": "Shinjuku Ward",
+              "red": true
+            },
+            {
+              "word": "23区",
+              "reading": "にじゅうさんく",
+              "meaning": "the 23 wards (of Tokyo)",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 392,
+          "kanji": "丁",
+          "kun": [],
+          "on": [
+            "チョウ",
+            "テイ"
+          ],
+          "words": [
+            {
+              "word": "一丁目",
+              "reading": "いっちょうめ",
+              "meaning": "first block",
+              "red": true
+            },
+            {
+              "word": "包丁",
+              "reading": "ほうちょう",
+              "meaning": "kitchen knife",
+              "red": false
+            },
+            {
+              "word": "丁寧な",
+              "reading": "ていねいな",
+              "meaning": "polite, courteous",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 393,
+          "kanji": "号",
+          "kun": [],
+          "on": [
+            "ゴウ"
+          ],
+          "words": [
+            {
+              "word": "101号室",
+              "reading": "ひゃくいちごうしつ",
+              "meaning": "room 101",
+              "red": true
+            },
+            {
+              "word": "電話番号",
+              "reading": "でんわばんごう",
+              "meaning": "telephone number",
+              "red": true
+            },
+            {
+              "word": "信号",
+              "reading": "しんごう",
+              "meaning": "traffic lights",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 394,
+          "kanji": "京",
+          "kun": [],
+          "on": [
+            "キョウ"
+          ],
+          "words": [
+            {
+              "word": "京都",
+              "reading": "きょうと",
+              "meaning": "Kyoto",
+              "red": true
+            },
+            {
+              "word": "上京する",
+              "reading": "じょうきょうする",
+              "meaning": "to go to Tokyo",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 395,
+          "kanji": "様",
+          "kun": [
+            "さま"
+          ],
+          "on": [
+            "ヨウ"
+          ],
+          "words": [
+            {
+              "word": "田中様",
+              "reading": "たなかさま",
+              "meaning": "Mr./Ms. Tanaka",
+              "red": true
+            },
+            {
+              "word": "お客様",
+              "reading": "おきゃくさま",
+              "meaning": "guest",
+              "red": false
+            },
+            {
+              "word": "神様",
+              "reading": "かみさま",
+              "meaning": "God",
+              "red": false
+            },
+            {
+              "word": "様子",
+              "reading": "ようす",
+              "meaning": "appearance, state",
+              "red": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Directions & places",
+      "radical": "方角・場所",
+      "kanji": [
+        {
+          "number": 396,
+          "kanji": "西",
+          "kun": [
+            "にし"
+          ],
+          "on": [
+            "セイ",
+            "サイ"
+          ],
+          "words": [
+            {
+              "word": "西",
+              "reading": "にし",
+              "meaning": "the west",
+              "red": true
+            },
+            {
+              "word": "西口",
+              "reading": "にしぐち",
+              "meaning": "the west exit",
+              "red": true
+            },
+            {
+              "word": "関西",
+              "reading": "かんさい",
+              "meaning": "the Kansai district",
+              "red": true
+            },
+            {
+              "word": "北西",
+              "reading": "ほくせい",
+              "meaning": "northwest",
+              "red": true
+            },
+            {
+              "word": "東西",
+              "reading": "とうざい",
+              "meaning": "east and west",
+              "red": true
+            }
+          ]
+        },
+        {
+          "number": 397,
+          "kanji": "南",
+          "kun": [
+            "みなみ"
+          ],
+          "on": [
+            "ナン"
+          ],
+          "words": [
+            {
+              "word": "南",
+              "reading": "みなみ",
+              "meaning": "the south",
+              "red": true
+            },
+            {
+              "word": "南北",
+              "reading": "なんぼく",
+              "meaning": "north and south",
+              "red": true
+            },
+            {
+              "word": "南国",
+              "reading": "なんごく",
+              "meaning": "southern country",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 398,
+          "kanji": "映",
+          "kun": [
+            "うつる",
+            "うつす",
+            "はえる"
+          ],
+          "on": [
+            "エイ"
+          ],
+          "words": [
+            {
+              "word": "映る",
+              "reading": "うつる",
+              "meaning": "to be reflected",
+              "red": true
+            },
+            {
+              "word": "映す",
+              "reading": "うつす",
+              "meaning": "to reflect, to project",
+              "red": true
+            },
+            {
+              "word": "映える",
+              "reading": "はえる",
+              "meaning": "to shine, to glow",
+              "red": false
+            },
+            {
+              "word": "映画",
+              "reading": "えいが",
+              "meaning": "movie",
+              "red": true
+            },
+            {
+              "word": "上映する",
+              "reading": "じょうえいする",
+              "meaning": "to screen",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 399,
+          "kanji": "画",
+          "kun": [],
+          "on": [
+            "ガ",
+            "カク"
+          ],
+          "words": [
+            {
+              "word": "計画する",
+              "reading": "けいかくする",
+              "meaning": "to plan",
+              "red": true
+            },
+            {
+              "word": "画面",
+              "reading": "がめん",
+              "meaning": "screen",
+              "red": true
+            },
+            {
+              "word": "絵画",
+              "reading": "かいが",
+              "meaning": "picture",
+              "red": false
+            },
+            {
+              "word": "画家",
+              "reading": "がか",
+              "meaning": "painter",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 400,
+          "kanji": "館",
+          "kun": [
+            "やかた"
+          ],
+          "on": [
+            "カン"
+          ],
+          "words": [
+            {
+              "word": "映画館",
+              "reading": "えいがかん",
+              "meaning": "movie theater",
+              "red": true
+            },
+            {
+              "word": "大使館",
+              "reading": "たいしかん",
+              "meaning": "embassy",
+              "red": false
+            },
+            {
+              "word": "旅館",
+              "reading": "りょかん",
+              "meaning": "Japanese-style hotel",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 401,
+          "kanji": "喫",
+          "kun": [],
+          "on": [
+            "キツ"
+          ],
+          "words": [
+            {
+              "word": "喫茶店",
+              "reading": "きっさてん",
+              "meaning": "coffee shop",
+              "red": true
+            },
+            {
+              "word": "喫煙席",
+              "reading": "きつえんせき",
+              "meaning": "seat in the smoking section",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 402,
+          "kanji": "公",
+          "kun": [
+            "おおやけ"
+          ],
+          "on": [
+            "コウ"
+          ],
+          "words": [
+            {
+              "word": "公の場",
+              "reading": "おおやけのば",
+              "meaning": "public (place), official",
+              "red": true
+            },
+            {
+              "word": "公園",
+              "reading": "こうえん",
+              "meaning": "park",
+              "red": true
+            },
+            {
+              "word": "公立",
+              "reading": "こうりつ",
+              "meaning": "public",
+              "red": true
+            },
+            {
+              "word": "公開する",
+              "reading": "こうかいする",
+              "meaning": "to open to the public",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 403,
+          "kanji": "空",
+          "kun": [
+            "そら",
+            "あく",
+            "あける"
+          ],
+          "on": [
+            "クウ"
+          ],
+          "words": [
+            {
+              "word": "空",
+              "reading": "そら",
+              "meaning": "sky",
+              "red": true
+            },
+            {
+              "word": "空く",
+              "reading": "あく",
+              "meaning": "to become vacant",
+              "red": false
+            },
+            {
+              "word": "空ける",
+              "reading": "あける",
+              "meaning": "to empty",
+              "red": false
+            },
+            {
+              "word": "空気",
+              "reading": "くうき",
+              "meaning": "air",
+              "red": true
+            },
+            {
+              "word": "空席",
+              "reading": "くうせき",
+              "meaning": "vacant seat",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 404,
+          "kanji": "港",
+          "kun": [
+            "みなと"
+          ],
+          "on": [
+            "コウ"
+          ],
+          "words": [
+            {
+              "word": "港",
+              "reading": "みなと",
+              "meaning": "harbor, port",
+              "red": true
+            },
+            {
+              "word": "空港",
+              "reading": "くうこう",
+              "meaning": "airport",
+              "red": true
+            },
+            {
+              "word": "横浜港",
+              "reading": "よこはまこう",
+              "meaning": "the port of Yokohama",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 405,
+          "kanji": "郵",
+          "kun": [],
+          "on": [
+            "ユウ"
+          ],
+          "words": [
+            {
+              "word": "郵便局",
+              "reading": "ゆうびんきょく",
+              "meaning": "post office",
+              "red": true
+            },
+            {
+              "word": "郵送する",
+              "reading": "ゆうそうする",
+              "meaning": "to send by mail",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 406,
+          "kanji": "図",
+          "kun": [
+            "はかる"
+          ],
+          "on": [
+            "ズ",
+            "ト"
+          ],
+          "words": [
+            {
+              "word": "図る",
+              "reading": "はかる",
+              "meaning": "to plan, to deceive",
+              "red": false
+            },
+            {
+              "word": "地図",
+              "reading": "ちず",
+              "meaning": "map",
+              "red": true
+            },
+            {
+              "word": "図書館",
+              "reading": "としょかん",
+              "meaning": "library",
+              "red": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Na-adjective nouns",
+      "radical": "なにで名詞",
+      "kanji": [
+        {
+          "number": 407,
+          "kanji": "気",
+          "kun": [],
+          "on": [
+            "キ",
+            "ケ"
+          ],
+          "words": [
+            {
+              "word": "元気",
+              "reading": "げんき",
+              "meaning": "healthy, fine",
+              "red": true
+            },
+            {
+              "word": "病気",
+              "reading": "びょうき",
+              "meaning": "sickness",
+              "red": true
+            },
+            {
+              "word": "気持ち",
+              "reading": "きもち",
+              "meaning": "feeling",
+              "red": false
+            },
+            {
+              "word": "気配",
+              "reading": "けはい",
+              "meaning": "sign, indication",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 408,
+          "kanji": "同",
+          "kun": [
+            "おなじ"
+          ],
+          "on": [
+            "ドウ"
+          ],
+          "words": [
+            {
+              "word": "同じ",
+              "reading": "おなじ",
+              "meaning": "same",
+              "red": true
+            },
+            {
+              "word": "同い年",
+              "reading": "おないどし",
+              "meaning": "the same age",
+              "red": false
+            },
+            {
+              "word": "同時",
+              "reading": "どうじ",
+              "meaning": "same time",
+              "red": true
+            },
+            {
+              "word": "同点",
+              "reading": "どうてん",
+              "meaning": "tie score",
+              "red": false
+            },
+            {
+              "word": "同級生",
+              "reading": "どうきゅうせい",
+              "meaning": "classmate",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 409,
+          "kanji": "利",
+          "kun": [
+            "きく"
+          ],
+          "on": [
+            "リ"
+          ],
+          "words": [
+            {
+              "word": "左利き",
+              "reading": "ひだりきき",
+              "meaning": "left-handed",
+              "red": false
+            },
+            {
+              "word": "便利",
+              "reading": "べんり",
+              "meaning": "convenient",
+              "red": true
+            },
+            {
+              "word": "利用する",
+              "reading": "りようする",
+              "meaning": "to utilize",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 410,
+          "kanji": "不",
+          "kun": [],
+          "on": [
+            "フ",
+            "ブ"
+          ],
+          "words": [
+            {
+              "word": "不便",
+              "reading": "ふべん",
+              "meaning": "inconvenient",
+              "red": true
+            },
+            {
+              "word": "不安",
+              "reading": "ふあん",
+              "meaning": "anxiety",
+              "red": true
+            },
+            {
+              "word": "不思議",
+              "reading": "ふしぎ",
+              "meaning": "strange, mysterious",
+              "red": false
+            }
+          ]
+        },
+        {
+          "number": 411,
+          "kanji": "静",
+          "kun": [
+            "しずか"
+          ],
+          "on": [
+            "セイ",
+            "ジョウ"
+          ],
+          "words": [
+            {
+              "word": "静か",
+              "reading": "しずか",
+              "meaning": "quiet",
+              "red": true
+            },
+            {
+              "word": "静止する",
+              "reading": "せいしする",
+              "meaning": "to stand still",
+              "red": true
+            },
+            {
+              "word": "安静",
+              "reading": "あんせい",
+              "meaning": "rest, quiet",
+              "red": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
