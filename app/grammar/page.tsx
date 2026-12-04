@@ -6,6 +6,7 @@ import type { ChecklistSection } from "@/content/grammar/grammar-data";
 import { groupsBeginner1, checklistBeginner1 } from "@/content/grammar/grammar-beginner1";
 import { groupsBeginner1B, checklistBeginner1B } from "@/content/grammar/grammar-beginner1-part2";
 import { groupsL4L5, checklistL4L5 } from "@/content/grammar/grammar-l4l5";
+import { groupsBeginner2L45, checklistBeginner2L45 } from "@/content/grammar/grammar-beginner2-l4l5";
 
 export const metadata: Metadata = {
   title: "Grammar — Nihongo",
@@ -20,6 +21,14 @@ const checklistBeginner2: ChecklistSection = {
 };
 
 const modules: GrammarModule[] = [
+  {
+    id: "b2-l4-l5",
+    tabLabel: "Beginner 2 · Lessons 4–5",
+    subtitleLabel: "Beginner 2 · Lessons 4–5",
+    groups: groupsBeginner2L45,
+    checklist: checklistBeginner2L45,
+    numericLinks: false,
+  },
   {
     id: "b1-l1-l2",
     tabLabel: "Beginner 2 · Lessons 1–2–3",
