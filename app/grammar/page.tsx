@@ -28,6 +28,7 @@ const modules: GrammarModule[] = [
     groups: groupsBeginner2L45,
     checklist: checklistBeginner2L45,
     numericLinks: false,
+    quizzes: ["b2l45"],
   },
   {
     id: "b1-l1-l2",

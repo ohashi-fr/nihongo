@@ -21,6 +21,10 @@ import {
   beginner1Part2Quiz,
   totalBeginner1Part2QuestionCount,
 } from "@/content/grammar/beginner1-part2-quiz";
+import {
+  beginner2L45Quiz,
+  totalBeginner2L45QuestionCount,
+} from "@/content/grammar/beginner2-l4l5-quiz";
 import SectionHeader from "@/components/ui/SectionHeader";
 import GrammarModuleTabs from "./GrammarModuleTabs";
 import GrammarSidebar from "./GrammarSidebar";
@@ -52,7 +56,7 @@ export interface GrammarModule {
   quizzes?: QuizType[];
 }
 
-type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2";
+type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45";
 
 type Props = {
   modules: GrammarModule[];
@@ -67,6 +71,7 @@ const QUIZ_IDS = new Set([
   "quiz-kimatsu",
   "quiz-particles",
   "quiz-part2",
+  "quiz-b2l45",
 ]);
 const QUIZ_ID_TYPE: Record<string, QuizType> = {
   "quiz-mcq": "mcq",
@@ -76,6 +81,7 @@ const QUIZ_ID_TYPE: Record<string, QuizType> = {
   "quiz-kimatsu": "kimatsu",
   "quiz-particles": "particles",
   "quiz-part2": "part2",
+  "quiz-b2l45": "b2l45",
 };
 
 function flatten(groups: Group[]): Notion[] {
@@ -240,8 +246,10 @@ export default function GrammarClient({ modules }: Props) {
           onSelectKimatsu={offered.includes("kimatsu") ? () => handleSelect("quiz-kimatsu") : undefined}
           onSelectParticles={offered.includes("particles") ? () => handleSelect("quiz-particles") : undefined}
           onSelectPart2={offered.includes("part2") ? () => handleSelect("quiz-part2") : undefined}
+          onSelectB2L45={offered.includes("b2l45") ? () => handleSelect("quiz-b2l45") : undefined}
           particlesQuestionCount={totalBeginner1ParticleQuestionCount}
           part2QuestionCount={totalBeginner1Part2QuestionCount}
+          b2l45QuestionCount={totalBeginner2L45QuestionCount}
           mcqQuestionCount={grammarQuizQuestions.length}
           examBlankCount={totalExamBlankCount}
           examSectionCount={examQuiz.sections.length}
@@ -317,6 +325,16 @@ export default function GrammarClient({ modules }: Props) {
         <KimatsuQuiz
           quiz={beginner1Part2Quiz}
           quizName="文法12–26 review"
+          onExit={() => handleSelect(defaultSelectedId(activeModule))}
+          scrollToTop={scrollDetailToTop}
+        />
+      );
+    }
+    if (selectedId === "quiz-b2l45") {
+      return (
+        <KimatsuQuiz
+          quiz={beginner2L45Quiz}
+          quizName="Lessons 4–5 review"
           onExit={() => handleSelect(defaultSelectedId(activeModule))}
           scrollToTop={scrollDetailToTop}
         />
