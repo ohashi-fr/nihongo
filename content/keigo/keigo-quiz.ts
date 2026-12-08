@@ -1,139 +1,136 @@
 /**
- * 内 or 外？ — Uchi vs Yoso keigo quiz for /keigo.
+ * うち or よそ？ — Uchi vs Yoso keigo quiz for /keigo.
  *
  * multiple_choice questions rendered by components/grammar/KimatsuQuiz.tsx:
- *   prompt     = sentence with （　） where the keigo verb goes
- *   base_word  = the plain verb, shown as the "Use" chip
+ *   prompt     = sentence (kana) with （　） where the keigo verb goes
+ *   base_word  = the neutral polite verb (ます form), shown as the "Use" chip
  *   scene      = register tag (uchi | yoso) + who does the action, shown above the sentence
  *   courseRef  = "uchi" | "yoso" (shown with the correct answer)
  *   options    = 4 choices · answers[0] = the correct option, verbatim
- * uchi (own side acts) → 謙譲語 · yoso (other person / customer / superior acts) → 尊敬語.
+ *   note       = rule + both forms of the verb: uchi (けんじょうご) and yoso (そんけいご)
+ * uchi (own side acts) → けんじょうご · yoso (other person / customer / superior acts) → そんけいご.
+ * Every verb of the reference table (keigo-data.ts) is asked at least once.
  */
 
-import type { KimatsuQuiz } from "@/content/grammar/kimatsu-quiz";
+import type { KimatsuQuestion, KimatsuQuiz } from "@/content/grammar/kimatsu-quiz";
+
+type Register = "uchi" | "yoso";
+
+function q(
+  id: number,
+  register: Register,
+  actor: string,
+  prompt: string,
+  baseWord: string,
+  options: string[],
+  answer: string,
+  forms: { uchi: string; yoso: string },
+  extra?: string
+): KimatsuQuestion {
+  const rule = register === "uchi" ? "けんじょうご — my side acts." : "そんけいご — the other side acts.";
+  // The renderer shows options in order: rotate them so the correct one
+  // doesn't always sit in the same place.
+  const shift = (id * 3) % options.length;
+  options = [...options.slice(shift), ...options.slice(0, shift)];
+  return {
+    id,
+    type: "multiple_choice",
+    courseRef: register,
+    scene: `${register} · ${actor}`,
+    prompt,
+    base_word: baseWord,
+    options,
+    answers: [[answer]],
+    note: `${rule} uchi: ${forms.uchi} · yoso: ${forms.yoso}${extra ? ` (${extra})` : ""}`,
+  };
+}
+
+const questions: KimatsuQuestion[] = [
+  // くる
+  q(1, "yoso", "しゃちょう does it", "しゃちょうは なんじに（　）か。", "きます",
+    ["いらっしゃいます", "まいります", "おります", "いたします"], "いらっしゃいます",
+    { uchi: "まいります", yoso: "いらっしゃいます" }),
+  // いう
+  q(2, "uchi", "I do it", "はじめまして。わたしは たなかと（　）。", "いいます",
+    ["おっしゃいます", "もうします", "うかがいます", "なさいます"], "もうします",
+    { uchi: "もうします", yoso: "おっしゃいます" }),
+  q(3, "yoso", "the teacher does it", "せんせいが そう（　）。", "いいました",
+    ["おっしゃいました", "もうしました", "もうしあげました", "うかがいました"], "おっしゃいました",
+    { uchi: "もうしました", yoso: "おっしゃいました" }),
+  // たべる
+  q(4, "yoso", "the customer does it", "おきゃくさま、もう（　）か。", "たべました",
+    ["めしあがりました", "いただきました", "はいけんしました", "まいりました"], "めしあがりました",
+    { uchi: "いただきました", yoso: "めしあがりました" }),
+  // のむ
+  q(5, "uchi", "I do it", "では、コーヒーを（　）。", "のみます",
+    ["いただきます", "めしあがります", "まいります", "ごらんに なります"], "いただきます",
+    { uchi: "いただきます", yoso: "めしあがります" }),
+  // もらう
+  q(6, "uchi", "I do it (I receive)", "せんせいに ほんを（　）。", "もらいました",
+    ["くださいました", "いただきました", "めしあがりました", "なさいました"], "いただきました",
+    { uchi: "いただきました / ちょうだいしました", yoso: "— (no special verb)" }),
+  // みる
+  q(7, "yoso", "the teacher does it", "せんせい、この しゃしんを（　）。", "みてください",
+    ["ごらんください", "はいけんしてください", "もうしてください", "うかがってください"], "ごらんください",
+    { uchi: "はいけんします", yoso: "ごらんに なります → ごらんください" }),
+  q(8, "uchi", "I do it", "わたしが しょるいを（　）。", "みます",
+    ["ごらんに なります", "はいけんします", "なさいます", "くださいます"], "はいけんします",
+    { uchi: "はいけんします", yoso: "ごらんに なります" }),
+  // いく
+  q(9, "uchi", "I do it", "あした、おんしゃに（　）。", "いきます",
+    ["いらっしゃいます", "まいります", "おられます", "おみえに なります"], "まいります",
+    { uchi: "まいります", yoso: "いらっしゃいます" }, "うかがいます is also correct"),
+  // する
+  q(10, "yoso", "the department head does it", "ぶちょうは あした しゅっちょうを（　）。", "します",
+    ["なさいます", "いたします", "もうします", "うかがいます"], "なさいます",
+    { uchi: "いたします", yoso: "なさいます" }),
+  // しっている
+  q(11, "uchi", "I do it", "その けんは わたしが（　）。", "しっています",
+    ["ごぞんじです", "ぞんじて おります", "おっしゃいます", "ごらんに なります"], "ぞんじて おります",
+    { uchi: "ぞんじて おります", yoso: "ごぞんじです" }),
+  // いる
+  q(12, "yoso", "たなかさま does it", "たなかさまは かいぎしつに（　）。", "います",
+    ["いらっしゃいます", "おります", "まいります", "もうします"], "いらっしゃいます",
+    { uchi: "おります", yoso: "いらっしゃいます" }),
+  q(13, "uchi", "my mother — my side, talking to an outsider", "ははは いま いえに（　）。", "います",
+    ["おります", "いらっしゃいます", "まいります", "ごぞんじです"], "おります",
+    { uchi: "おります", yoso: "いらっしゃいます" }),
+  // きく・たずねる
+  q(14, "uchi", "I do it", "あした 3じに そちらに（　）。", "たずねます",
+    ["うかがいます", "いらっしゃいます", "ごらんに なります", "めしあがります"], "うかがいます",
+    { uchi: "うかがいます", yoso: "— (no special verb)" }),
+  q(15, "uchi", "I do it", "すみません、ちょっと（　）が、えきは どこですか。", "ききます",
+    ["うかがいます", "おっしゃいます", "なさいます", "くださいます"], "うかがいます",
+    { uchi: "うかがいます", yoso: "— (no special verb)" }),
+  // あう
+  q(16, "uchi", "I do it", "らいしゅう、しゃちょうに（　）。", "あいます",
+    ["おめに かかります", "おあいに なります", "いらっしゃいます", "いただきます"], "おめに かかります",
+    { uchi: "おめに かかります", yoso: "おあいに なります" }),
+  // あげる
+  q(17, "uchi", "I do it (I give)", "せんせいに おみやげを（　）。", "あげました",
+    ["さしあげました", "くださいました", "いただきました", "なさいました"], "さしあげました",
+    { uchi: "さしあげました", yoso: "— (no special verb)" }),
+  // くれる
+  q(18, "yoso", "the teacher does it (gives to me)", "せんせいが わたしに じしょを（　）。", "くれました",
+    ["くださいました", "さしあげました", "いただきました", "まいりました"], "くださいました",
+    { uchi: "— (くれます is always the other side giving to me)", yoso: "くださいました" }),
+  // ねる
+  q(19, "yoso", "しゃちょう does it", "しゃちょうは もう（　）か。", "ねました",
+    ["おやすみに なりました", "まいりました", "おりました", "いたしました"], "おやすみに なりました",
+    { uchi: "— (no special verb)", yoso: "おやすみに なりました" }),
+];
 
 export const keigoUchiYosoQuiz: KimatsuQuiz = {
-  title: "内 or 外？ · Uchi vs Yoso",
+  title: "うち or よそ？ · Uchi vs Yoso",
   description:
-    "Choose the right keigo verb: 謙譲語 (humble) when your own side acts — uchi; 尊敬語 (respectful) when the other person, a customer or a superior acts — yoso.",
+    "Choose the right keigo verb: けんじょうご (humble) when your own side acts — uchi; そんけいご (respectful) when the other person, a customer or a superior acts — yoso. Every verb of the reference table comes up at least once.",
   sections: [
     {
-      section_id: "内・外",
-      title: "内 or 外？ — Uchi vs Yoso",
+      section_id: "うち・よそ",
+      title: "うち or よそ？ — Uchi vs Yoso",
       autoGraded: true,
       instructions: "Who does the action? Pick the keigo form of the verb in the “Use” chip.",
-      questions: [
-        {
-          id: 1,
-          type: "multiple_choice",
-          courseRef: "yoso",
-          scene: "yoso · 社長 does it",
-          prompt: "社長は何時に（　）か。",
-          base_word: "来る",
-          options: ["いらっしゃいます", "参ります", "おります", "いたします"],
-          answers: [["いらっしゃいます"]],
-          note: "尊敬語 — the other side (社長) acts.",
-        },
-        {
-          id: 2,
-          type: "multiple_choice",
-          courseRef: "uchi",
-          scene: "uchi · I do it",
-          prompt: "私が（　）。",
-          base_word: "言う",
-          options: ["おっしゃいます", "申します", "伺います", "なさいます"],
-          answers: [["申します"]],
-          note: "謙譲語 — I act (言う → 申す).",
-        },
-        {
-          id: 3,
-          type: "multiple_choice",
-          courseRef: "yoso",
-          scene: "yoso · the customer does it",
-          prompt: "お客様、もう（　）か。",
-          base_word: "食べた",
-          options: ["召し上がりました", "いただきました", "拝見しました", "参りました"],
-          answers: [["召し上がりました"]],
-          note: "尊敬語 — the customer eats (食べる → 召し上がる).",
-        },
-        {
-          id: 4,
-          type: "multiple_choice",
-          courseRef: "uchi",
-          scene: "uchi · I do it (I receive)",
-          prompt: "先生に本を（　）。",
-          base_word: "もらった",
-          options: ["くださいました", "いただきました", "召し上がりました", "なさいました"],
-          answers: [["いただきました"]],
-          note: "謙譲語 — I receive (もらう → いただく).",
-        },
-        {
-          id: 5,
-          type: "multiple_choice",
-          courseRef: "yoso",
-          scene: "yoso · the teacher does it",
-          prompt: "先生、この写真を（　）。",
-          base_word: "見てください",
-          options: ["ご覧ください", "拝見してください", "申してください", "伺ってください"],
-          answers: [["ご覧ください"]],
-          note: "尊敬語 — the teacher looks (見る → ご覧になる → ご覧ください).",
-        },
-        {
-          id: 6,
-          type: "multiple_choice",
-          courseRef: "uchi",
-          scene: "uchi · I do it",
-          prompt: "私が書類を（　）。",
-          base_word: "見る",
-          options: ["ご覧になります", "拝見します", "なさいます", "くださいます"],
-          answers: [["拝見します"]],
-          note: "謙譲語 — I look (見る → 拝見する).",
-        },
-        {
-          id: 7,
-          type: "multiple_choice",
-          courseRef: "uchi",
-          scene: "uchi · I do it",
-          prompt: "明日、御社に（　）。",
-          base_word: "行く",
-          options: ["いらっしゃいます", "参ります", "おられます", "お見えになります"],
-          answers: [["参ります"]],
-          note: "謙譲語 — I go (行く → 参る). 伺います is also correct.",
-        },
-        {
-          id: 8,
-          type: "multiple_choice",
-          courseRef: "yoso",
-          scene: "yoso · the department head does it",
-          prompt: "部長は明日出張を（　）。",
-          base_word: "する",
-          options: ["なさいます", "いたします", "申します", "伺います"],
-          answers: [["なさいます"]],
-          note: "尊敬語 — 部長 acts (する → なさる).",
-        },
-        {
-          id: 9,
-          type: "multiple_choice",
-          courseRef: "uchi",
-          scene: "uchi · I do it",
-          prompt: "その件は私が（　）。",
-          base_word: "知っている",
-          options: ["ご存じです", "存じております", "おっしゃいます", "ご覧になります"],
-          answers: [["存じております"]],
-          note: "謙譲語 — I know (知っている → 存じております).",
-        },
-        {
-          id: 10,
-          type: "multiple_choice",
-          courseRef: "yoso",
-          scene: "yoso · Mr./Ms. Tanaka does it",
-          prompt: "田中様は会議室に（　）。",
-          base_word: "いる",
-          options: ["いらっしゃいます", "おります", "参ります", "申します"],
-          answers: [["いらっしゃいます"]],
-          note: "尊敬語 — 田中様 is there (いる → いらっしゃる).",
-        },
-      ],
+      questions,
     },
   ],
 };

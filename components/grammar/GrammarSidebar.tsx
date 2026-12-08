@@ -25,7 +25,7 @@ const QUIZ_TYPE_LABEL: Record<QuizType, string> = {
   particles: "Particles",
   part2: "文法12–26",
   b2l45: "Lessons 4–5",
-  keigo: "内 or 外？ · Uchi vs Yoso",
+  keigo: "うち or よそ？ · Uchi vs Yoso",
 };
 
 /**

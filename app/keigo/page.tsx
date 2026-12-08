@@ -26,8 +26,8 @@ export default function KeigoPage() {
           modules={modules}
           basePath="/keigo"
           kicker="Reference"
-          title="Keigo 敬語"
-          subtitle="Respectful (尊敬語) and humble (謙譲語) verbs — test yourself on uchi vs yoso, then check the reference table."
+          title="Keigo けいご"
+          subtitle="Respectful (そんけいご) and humble (けんじょうご) verbs — test yourself on uchi vs yoso, then check the reference table."
         />
       </Suspense>
     </section>

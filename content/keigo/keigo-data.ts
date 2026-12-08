@@ -1,9 +1,10 @@
 /**
- * 敬語 — Keigo reference module ("Keigo verbs").
+ * けいご — Keigo reference module ("Keigo verbs").
  *
- * One module, one notion, whose content is a single TableBlock: the plain
- * verb, its 尊敬語 (respectful — the other side does it) and 謙譲語 (humble —
- * my side does it) forms. Rendered by the grammar module view on /keigo.
+ * One module, one notion, whose content is a single TableBlock: the neutral
+ * polite verb (ます form), its そんけいご (respectful — the other side does it)
+ * and けんじょうご (humble — my side does it) forms. All in kana, ます form.
+ * Rendered by the grammar module view on /keigo.
  *
  * Inline markup as in the grammar modules: **bold** · {{nature:text}} pill.
  */
@@ -21,47 +22,46 @@ export const groupsKeigo: Group[] = [
         slug: "keigo-verbs",
         sidebarLabel: "Keigo verbs",
         titleJp: "けいごの どうし",
-        titleKanji: "敬語動詞",
         objective:
-          "Pick the right special verb: **尊敬語** raises the person who acts (the other side — soto), **謙譲語** lowers the person who acts (my side — uchi).",
-        exampleGloss: "“The president will come.” → いらっしゃいます · “I will come.” → 参ります",
+          "Pick the right special verb: **そんけいご** raises the person who acts (the other side — yoso), **けんじょうご** lowers the person who acts (my side — uchi).",
+        exampleGloss: "“The president will come.” → いらっしゃいます · “I will come.” → まいります",
         blocks: [
           {
             type: "table",
             label: "Special keigo verbs",
-            headers: ["Plain 辞書形", "尊敬語 Respectful (相手・soto)", "謙譲語 Humble (自分・uchi)", "Meaning"],
+            headers: ["Neutral (ます form)", "そんけいご Respectful (あいて・yoso)", "けんじょうご Humble (じぶん・uchi)", "Meaning"],
             rows: [
-              ["する", "なさる", "いたす", "to do"],
-              ["行く", "いらっしゃる", "参る (まいる)", "to go"],
-              ["来る", "いらっしゃる", "参る (まいる)", "to come"],
-              ["いる", "いらっしゃる", "おる", "to be (person)"],
-              ["言う", "おっしゃる", "申す (もうす) / 申し上げる (もうしあげる)", "to say"],
-              ["食べる・飲む", "召し上がる (めしあがる)", "いただく", "to eat / drink"],
-              ["見る", "ご覧になる (ごらんになる)", "拝見する (はいけんする)", "to see"],
-              ["聞く・訪ねる", "—", "伺う (うかがう)", "to ask / hear / visit"],
-              ["会う", "お会いになる", "お目にかかる (おめにかかる)", "to meet"],
-              ["知っている", "ご存じだ (ごぞんじだ)", "存じております (ぞんじております)", "to know"],
-              ["もらう", "—", "いただく / 頂戴する (ちょうだいする)", "to receive"],
-              ["あげる", "—", "差し上げる (さしあげる)", "to give (to someone)"],
-              ["くれる", "くださる", "—", "to give (to me)"],
-              ["寝る", "お休みになる (おやすみになる)", "—", "to sleep"],
+              ["します", "なさいます", "いたします", "to do"],
+              ["いきます", "いらっしゃいます", "まいります", "to go"],
+              ["きます", "いらっしゃいます", "まいります", "to come"],
+              ["います", "いらっしゃいます", "おります", "to be (person)"],
+              ["いいます", "おっしゃいます", "もうします / もうしあげます", "to say"],
+              ["たべます・のみます", "めしあがります", "いただきます", "to eat / drink"],
+              ["みます", "ごらんに なります", "はいけんします", "to see"],
+              ["ききます・たずねます", "—", "うかがいます", "to ask / hear / visit"],
+              ["あいます", "おあいに なります", "おめに かかります", "to meet"],
+              ["しっています", "ごぞんじです", "ぞんじて おります", "to know"],
+              ["もらいます", "—", "いただきます / ちょうだいします", "to receive"],
+              ["あげます", "—", "さしあげます", "to give (to someone)"],
+              ["くれます", "くださいます", "—", "to give (to me)"],
+              ["ねます", "おやすみに なります", "—", "to sleep"],
             ],
           },
         ],
         attention: {
           label: "Watch out",
           items: [
-            "Who **does the action** decides: the other person / customer / superior → 尊敬語 · me or my side (my company, my family) → 謙譲語.",
-            "Never use 尊敬語 for yourself: ✗ わたしが いらっしゃいます → ✓ わたしが 参ります.",
-            "いただく is humble for both **eat / drink** and **receive**.",
-            "いらっしゃる → いらっしゃいます · なさる → なさいます · おっしゃる → おっしゃいます · くださる → くださいます (ます-form in -います).",
+            "Who **does the action** decides: the other person / customer / superior → そんけいご · me or my side (my company, my family) → けんじょうご.",
+            "Never use そんけいご for yourself: ✗ わたしが いらっしゃいます → ✓ わたしが まいります.",
+            "いただきます is humble for both **eat / drink** and **receive**.",
+            "Talking to an outsider, your own family and boss are uchi too: ははは いえに **おります**.",
           ],
         },
         examples: [
-          { jp: "しゃちょうは なんじに いらっしゃいますか。", gloss: "What time will the president come? (尊敬語 — soto)" },
-          { jp: "あした、おんしゃに まいります。", gloss: "I will come to your company tomorrow. (謙譲語 — uchi)" },
-          { jp: "おきゃくさま、もう めしあがりましたか。", gloss: "Have you already eaten, sir/madam? (尊敬語 — soto)" },
-          { jp: "せんせいに ほんを いただきました。", gloss: "I received a book from my teacher. (謙譲語 — uchi)" },
+          { jp: "しゃちょうは なんじに いらっしゃいますか。", gloss: "What time will the president come? (そんけいご — yoso)" },
+          { jp: "あした、おんしゃに まいります。", gloss: "I will come to your company tomorrow. (けんじょうご — uchi)" },
+          { jp: "おきゃくさま、もう めしあがりましたか。", gloss: "Have you already eaten, sir/madam? (そんけいご — yoso)" },
+          { jp: "せんせいに ほんを いただきました。", gloss: "I received a book from my teacher. (けんじょうご — uchi)" },
         ],
       },
     ],

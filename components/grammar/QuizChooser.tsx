@@ -267,11 +267,11 @@ export default function QuizChooser({
               </svg>
             </div>
             <h3 className="jp mt-4 text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">
-              敬語 内・外
+              けいご うち・よそ
             </h3>
-            <h3 className="text-lg font-bold text-ink">内 or 外？ · Uchi vs Yoso</h3>
+            <h3 className="text-lg font-bold text-ink">うち or よそ？ · Uchi vs Yoso</h3>
             <p className="mt-1.5 text-sm text-muted">
-              Your side or theirs? Pick the humble (謙譲語) or respectful (尊敬語) verb.
+              Your side or theirs? Pick the humble (けんじょうご) or respectful (そんけいご) verb.
             </p>
             <div className="mt-5 flex w-full items-center justify-between border-t border-border pt-4 text-xs">
               <span className="font-medium text-muted">
