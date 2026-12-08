@@ -2,12 +2,12 @@
 
 import type { ChecklistSection, Group, SocleSection } from "@/content/grammar/grammar-data";
 
-type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45";
+type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45" | "keigo";
 
 type Props = {
   groups: Group[];
   socle?: SocleSection;
-  checklist: ChecklistSection;
+  checklist?: ChecklistSection;
   /** Which "Test yourself" quizzes the active module offers; empty/omit
    * hides the "Test yourself" card entirely. */
   quizzes?: QuizType[];
@@ -25,6 +25,7 @@ const QUIZ_TYPE_LABEL: Record<QuizType, string> = {
   particles: "Particles",
   part2: "文法12–26",
   b2l45: "Lessons 4–5",
+  keigo: "内 or 外？ · Uchi vs Yoso",
 };
 
 /**
@@ -247,15 +248,17 @@ export default function GrammarSidebar({
         ))}
       </ul>
 
-      <div className="mt-6 border-t border-border pt-5">
-        <NotionCard
-          active={selectedId === "checklist"}
-          onClick={() => onSelect("checklist")}
-          badge="✓"
-        >
-          {checklist.sidebarLabel}
-        </NotionCard>
-      </div>
+      {checklist && (
+        <div className="mt-6 border-t border-border pt-5">
+          <NotionCard
+            active={selectedId === "checklist"}
+            onClick={() => onSelect("checklist")}
+            badge="✓"
+          >
+            {checklist.sidebarLabel}
+          </NotionCard>
+        </div>
+      )}
     </nav>
   );
 }

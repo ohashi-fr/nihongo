@@ -3,6 +3,8 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import type { Module, ModuleLevel } from "@/lib/types";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { totalKeigoVerbCount } from "@/content/keigo/keigo-data";
+import { totalKeigoQuestionCount } from "@/content/keigo/keigo-quiz";
 
 // Modules list changes rarely (admin-edited). Cache for 60s with
 // stale-while-revalidate so the home page renders instantly on hover-
@@ -61,6 +63,33 @@ export default async function HomePage() {
             </p>
             <div className="mt-6 flex w-full items-center justify-between border-t border-border pt-4 text-xs">
               <span className="font-medium text-muted">26 notions</span>
+              <span className="font-semibold text-primary transition group-hover:translate-x-0.5">
+                Open →
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            href="/keigo"
+            className="card-tile group flex flex-col items-center text-center"
+          >
+            <div className="flex h-28 w-28 items-center justify-center">
+              <Image
+                src="/icons/temple-bell.png"
+                alt=""
+                width={112}
+                height={112}
+                className="h-28 w-28 object-contain drop-shadow-sm transition group-hover:scale-105"
+              />
+            </div>
+            <h2 className="mt-4 text-xl font-bold text-ink">Keigo (敬語)</h2>
+            <p className="mt-2 line-clamp-2 text-sm text-muted">
+              Respectful and humble verbs — uchi vs yoso.
+            </p>
+            <div className="mt-6 flex w-full items-center justify-between border-t border-border pt-4 text-xs">
+              <span className="font-medium text-muted">
+                {totalKeigoVerbCount} verbs · {totalKeigoQuestionCount} questions
+              </span>
               <span className="font-semibold text-primary transition group-hover:translate-x-0.5">
                 Open →
               </span>

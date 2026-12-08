@@ -25,6 +25,7 @@ import {
   beginner2L45Quiz,
   totalBeginner2L45QuestionCount,
 } from "@/content/grammar/beginner2-l4l5-quiz";
+import { keigoUchiYosoQuiz, totalKeigoQuestionCount } from "@/content/keigo/keigo-quiz";
 import SectionHeader from "@/components/ui/SectionHeader";
 import GrammarModuleTabs from "./GrammarModuleTabs";
 import GrammarSidebar from "./GrammarSidebar";
@@ -43,7 +44,8 @@ export interface GrammarModule {
   /** Shown in the dynamic page subtitle, e.g. "Beginner 1 · Lessons 1–3". */
   subtitleLabel: string;
   groups: Group[];
-  checklist: ChecklistSection;
+  /** Omit to hide the checklist entry (e.g. the keigo reference). */
+  checklist?: ChecklistSection;
   /** Only the L1–L3 module currently has a "short form" primer. */
   socle?: SocleSection;
   /** Whether legacy bare-number links (`?n=12`) may resolve into this
@@ -56,10 +58,17 @@ export interface GrammarModule {
   quizzes?: QuizType[];
 }
 
-type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45";
+type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45" | "keigo";
 
 type Props = {
   modules: GrammarModule[];
+  /** Route this view lives on; URLs are built from it. */
+  basePath?: string;
+  /** Page heading. Defaults to the Grammar one. */
+  kicker?: string;
+  title?: string;
+  /** Fixed subtitle. Defaults to "N notions from <module>…". */
+  subtitle?: string;
 };
 
 const QUIZ_IDS = new Set([
@@ -72,6 +81,7 @@ const QUIZ_IDS = new Set([
   "quiz-particles",
   "quiz-part2",
   "quiz-b2l45",
+  "quiz-keigo",
 ]);
 const QUIZ_ID_TYPE: Record<string, QuizType> = {
   "quiz-mcq": "mcq",
@@ -82,6 +92,7 @@ const QUIZ_ID_TYPE: Record<string, QuizType> = {
   "quiz-particles": "particles",
   "quiz-part2": "part2",
   "quiz-b2l45": "b2l45",
+  "quiz-keigo": "keigo",
 };
 
 function flatten(groups: Group[]): Notion[] {
@@ -157,7 +168,13 @@ function resolveState(modules: GrammarModule[], searchParams: URLSearchParams) {
   return { module: active, selectedId: defaultSelectedId(active) };
 }
 
-export default function GrammarClient({ modules }: Props) {
+export default function GrammarClient({
+  modules,
+  basePath = "/grammar",
+  kicker = "Reference",
+  title = "Grammar",
+  subtitle,
+}: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initial = useMemo(() => resolveState(modules, searchParams), []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -200,7 +217,7 @@ export default function GrammarClient({ modules }: Props) {
     if (moduleId !== modules[0].id) params.set("m", moduleId);
     if (id !== defaultSelectedId(module)) params.set("n", id);
     const qs = params.toString();
-    return qs ? `/grammar?${qs}` : "/grammar";
+    return qs ? `${basePath}?${qs}` : basePath;
   }
 
   function handleSelect(id: string) {
@@ -232,7 +249,7 @@ export default function GrammarClient({ modules }: Props) {
     if (selectedId === "socle" && activeModule.socle) {
       return <SocleDetail socle={activeModule.socle} />;
     }
-    if (selectedId === "checklist") {
+    if (selectedId === "checklist" && activeModule.checklist) {
       return <ChecklistDetail checklist={activeModule.checklist} />;
     }
     if (selectedId === "quiz") {
@@ -247,6 +264,8 @@ export default function GrammarClient({ modules }: Props) {
           onSelectParticles={offered.includes("particles") ? () => handleSelect("quiz-particles") : undefined}
           onSelectPart2={offered.includes("part2") ? () => handleSelect("quiz-part2") : undefined}
           onSelectB2L45={offered.includes("b2l45") ? () => handleSelect("quiz-b2l45") : undefined}
+          onSelectKeigo={offered.includes("keigo") ? () => handleSelect("quiz-keigo") : undefined}
+          keigoQuestionCount={totalKeigoQuestionCount}
           particlesQuestionCount={totalBeginner1ParticleQuestionCount}
           part2QuestionCount={totalBeginner1Part2QuestionCount}
           b2l45QuestionCount={totalBeginner2L45QuestionCount}
@@ -340,13 +359,22 @@ export default function GrammarClient({ modules }: Props) {
         />
       );
     }
-    const notion = flatten(activeModule.groups).find((n) => n.slug === selectedId);
-    if (!notion) {
-      return activeModule.socle ? (
-        <SocleDetail socle={activeModule.socle} />
-      ) : (
-        <ChecklistDetail checklist={activeModule.checklist} />
+    if (selectedId === "quiz-keigo") {
+      return (
+        <KimatsuQuiz
+          quiz={keigoUchiYosoQuiz}
+          quizName="Uchi vs Yoso"
+          onExit={() => handleSelect(defaultSelectedId(activeModule))}
+          scrollToTop={scrollDetailToTop}
+        />
       );
+    }
+    let notion = flatten(activeModule.groups).find((n) => n.slug === selectedId);
+    if (!notion) {
+      if (activeModule.socle) return <SocleDetail socle={activeModule.socle} />;
+      if (activeModule.checklist) return <ChecklistDetail checklist={activeModule.checklist} />;
+      notion = flatten(activeModule.groups)[0];
+      if (!notion) return null;
     }
     const group = activeModule.groups.find((g) => g.notions.some((n) => n.slug === notion.slug));
     return <NotionDetail notion={notion} groupLabel={group?.title} />;
@@ -355,9 +383,12 @@ export default function GrammarClient({ modules }: Props) {
   return (
     <div>
       <SectionHeader
-        kicker="Reference"
-        title="Grammar"
-        subtitle={`${notionCount} notions from ${activeModule.subtitleLabel}, grouped by theme — objective, rule, key points, examples.`}
+        kicker={kicker}
+        title={title}
+        subtitle={
+          subtitle ??
+          `${notionCount} notions from ${activeModule.subtitleLabel}, grouped by theme — objective, rule, key points, examples.`
+        }
       />
 
       {modules.length > 1 && (

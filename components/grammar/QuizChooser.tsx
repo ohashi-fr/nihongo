@@ -12,6 +12,8 @@ type Props = {
   part2QuestionCount?: number;
   onSelectB2L45?: () => void;
   b2l45QuestionCount?: number;
+  onSelectKeigo?: () => void;
+  keigoQuestionCount?: number;
   mcqQuestionCount?: number;
   examBlankCount?: number;
   examSectionCount?: number;
@@ -51,11 +53,14 @@ export default function QuizChooser({
   part2QuestionCount,
   onSelectB2L45,
   b2l45QuestionCount,
+  onSelectKeigo,
+  keigoQuestionCount,
 }: Props) {
   const visibleCount = [
     onSelectParticles,
     onSelectPart2,
     onSelectB2L45,
+    onSelectKeigo,
     onSelectMcq,
     onSelectExam,
     onSelectTraining,
@@ -225,6 +230,52 @@ export default function QuizChooser({
             <div className="mt-5 flex w-full items-center justify-between border-t border-border pt-4 text-xs">
               <span className="font-medium text-muted">
                 {b2l45QuestionCount} questions
+              </span>
+              <span className="font-semibold text-primary transition group-hover:translate-x-0.5">
+                Start →
+              </span>
+            </div>
+          </button>
+        )}
+
+        {onSelectKeigo && (
+          <button
+            type="button"
+            onClick={onSelectKeigo}
+            className="card-tile group flex flex-col items-start text-left"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-100">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-6 w-6 text-accent-700"
+                aria-hidden
+              >
+                <path
+                  d="M4 19.5V6a2 2 0 012-2h9l5 5v10.5a2 2 0 01-2 2H6a2 2 0 01-2-2z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M9 13h6M9 16.5h4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+            <h3 className="jp mt-4 text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">
+              敬語 内・外
+            </h3>
+            <h3 className="text-lg font-bold text-ink">内 or 外？ · Uchi vs Yoso</h3>
+            <p className="mt-1.5 text-sm text-muted">
+              Your side or theirs? Pick the humble (謙譲語) or respectful (尊敬語) verb.
+            </p>
+            <div className="mt-5 flex w-full items-center justify-between border-t border-border pt-4 text-xs">
+              <span className="font-medium text-muted">
+                {keigoQuestionCount} questions
               </span>
               <span className="font-semibold text-primary transition group-hover:translate-x-0.5">
                 Start →

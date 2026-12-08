@@ -221,10 +221,12 @@ function ChoiceRow({
   const variants = question.answers?.[0] ?? [];
   const allCorrect = submitted && !!correct;
   const isTrueFalse = question.type === "true_false";
+  const hint = question.base_word_hiragana ?? question.base_word;
 
   return (
     <QuestionCard
       id={question.id}
+      scene={question.scene}
       submitted={submitted}
       allCorrect={allCorrect}
       wrongFooter={
@@ -236,6 +238,7 @@ function ChoiceRow({
         </>
       }
     >
+      {hint && <WordChips hint={hint} />}
       <p className="jp text-base leading-loose text-ink">
         {parts[0]}
         {!isTrueFalse && (
