@@ -106,8 +106,8 @@ const questions: KimatsuQuestion[] = [
     { uchi: "でございます", yoso: "でいらっしゃいます" }, "でございます is also used for things: こちらで ございます"),
   // しりません
   q(16, "uchi", "I do it", "もうしわけ ありません。わたしは（　）。", "しりません",
-    ["ぞんじません", "ごぞんじ では ありません", "もうしません", "おりません"], "ぞんじません",
-    { uchi: "ぞんじません", yoso: "ごぞんじ では ありません" }, "no おります in the negative"),
+    ["ぞんじません", "ごぞんじ じゃ ありません", "もうしません", "おりません"], "ぞんじません",
+    { uchi: "ぞんじません", yoso: "ごぞんじ じゃ ありません" }, "no おります in the negative"),
 ];
 
 export const keigoUchiYosoQuiz: KimatsuQuiz = {
