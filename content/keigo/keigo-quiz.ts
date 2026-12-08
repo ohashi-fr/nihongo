@@ -100,6 +100,14 @@ const questions: KimatsuQuestion[] = [
   q(14, "yoso", "the teacher does it (gives to me)", "せんせいが わたしに じしょを（　）。", "くれました",
     ["くださいました", "さしあげました", "いただきました", "まいりました"], "くださいました",
     { uchi: "— (くれます is always the other side giving to me)", yoso: "くださいました" }),
+  // です
+  q(15, "yoso", "the customer (たなかさま) is the subject", "しつれいですが、たなかさま（　）か。", "です",
+    ["でいらっしゃいます", "でございます", "いたします", "まいります"], "でいらっしゃいます",
+    { uchi: "でございます", yoso: "でいらっしゃいます" }, "でございます is also used for things: こちらで ございます"),
+  // しりません
+  q(16, "uchi", "I do it", "もうしわけ ありません。わたしは（　）。", "しりません",
+    ["ぞんじません", "ごぞんじ では ありません", "もうしません", "おりません"], "ぞんじません",
+    { uchi: "ぞんじません", yoso: "ごぞんじ では ありません" }, "no おります in the negative"),
 ];
 
 export const keigoUchiYosoQuiz: KimatsuQuiz = {
