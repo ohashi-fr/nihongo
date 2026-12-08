@@ -9,7 +9,8 @@
  *   options    = 4 choices · answers[0] = the correct option, verbatim
  *   note       = rule + both forms of the verb: uchi (けんじょうご) and yoso (そんけいご)
  * uchi (own side acts) → けんじょうご · yoso (other person / customer / superior acts) → そんけいご.
- * Every verb of the reference table (keigo-data.ts) is asked at least once.
+ * Every verb to learn now (the top rows of keigo-data.ts) is asked at least once;
+ * the "later" rows (ききます・たずねます, あいます, あげます, ねます) are left out.
  */
 
 import type { KimatsuQuestion, KimatsuQuiz } from "@/content/grammar/kimatsu-quiz";
@@ -95,35 +96,16 @@ const questions: KimatsuQuestion[] = [
   q(13, "uchi", "my mother — my side, talking to an outsider", "ははは いま いえに（　）。", "います",
     ["おります", "いらっしゃいます", "まいります", "ごぞんじです"], "おります",
     { uchi: "おります", yoso: "いらっしゃいます" }),
-  // きく・たずねる
-  q(14, "uchi", "I do it", "あした 3じに そちらに（　）。", "たずねます",
-    ["うかがいます", "いらっしゃいます", "ごらんに なります", "めしあがります"], "うかがいます",
-    { uchi: "うかがいます", yoso: "— (no special verb)" }),
-  q(15, "uchi", "I do it", "すみません、ちょっと（　）が、えきは どこですか。", "ききます",
-    ["うかがいます", "おっしゃいます", "なさいます", "くださいます"], "うかがいます",
-    { uchi: "うかがいます", yoso: "— (no special verb)" }),
-  // あう
-  q(16, "uchi", "I do it", "らいしゅう、しゃちょうに（　）。", "あいます",
-    ["おめに かかります", "おあいに なります", "いらっしゃいます", "いただきます"], "おめに かかります",
-    { uchi: "おめに かかります", yoso: "おあいに なります" }),
-  // あげる
-  q(17, "uchi", "I do it (I give)", "せんせいに おみやげを（　）。", "あげました",
-    ["さしあげました", "くださいました", "いただきました", "なさいました"], "さしあげました",
-    { uchi: "さしあげました", yoso: "— (no special verb)" }),
   // くれる
-  q(18, "yoso", "the teacher does it (gives to me)", "せんせいが わたしに じしょを（　）。", "くれました",
+  q(14, "yoso", "the teacher does it (gives to me)", "せんせいが わたしに じしょを（　）。", "くれました",
     ["くださいました", "さしあげました", "いただきました", "まいりました"], "くださいました",
     { uchi: "— (くれます is always the other side giving to me)", yoso: "くださいました" }),
-  // ねる
-  q(19, "yoso", "しゃちょう does it", "しゃちょうは もう（　）か。", "ねました",
-    ["おやすみに なりました", "まいりました", "おりました", "いたしました"], "おやすみに なりました",
-    { uchi: "— (no special verb)", yoso: "おやすみに なりました" }),
 ];
 
 export const keigoUchiYosoQuiz: KimatsuQuiz = {
   title: "うち or よそ？ · Uchi vs Yoso",
   description:
-    "Choose the right keigo verb: けんじょうご (humble) when your own side acts — uchi; そんけいご (respectful) when the other person, a customer or a superior acts — yoso. Every verb of the reference table comes up at least once.",
+    "Choose the right keigo verb: けんじょうご (humble) when your own side acts — uchi; そんけいご (respectful) when the other person, a customer or a superior acts — yoso. Every verb you need to know now comes up at least once.",
   sections: [
     {
       section_id: "うち・よそ",

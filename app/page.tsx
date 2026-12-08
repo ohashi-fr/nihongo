@@ -118,7 +118,7 @@ export default async function HomePage() {
                 className="h-28 w-28 object-contain drop-shadow-sm transition group-hover:scale-105"
               />
             </div>
-            <h2 className="mt-4 text-xl font-bold text-ink">Keigo (けいご)</h2>
+            <h2 className="mt-4 text-xl font-bold text-ink">Keigo</h2>
             <p className="mt-2 line-clamp-2 text-sm text-muted">
               Respectful and humble verbs — uchi vs yoso.
             </p>

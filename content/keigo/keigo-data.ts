@@ -11,6 +11,38 @@
 
 import type { Group, Notion } from "@/content/grammar/grammar-data";
 
+type Row = string[];
+
+/** The special verbs to learn now. */
+const coreRows: Row[] = [
+  ["します", "なさいます", "いたします", "to do"],
+  ["いきます", "いらっしゃいます", "まいります", "to go"],
+  ["きます", "いらっしゃいます", "まいります", "to come"],
+  ["います", "いらっしゃいます", "おります", "to be (person)"],
+  ["いいます", "おっしゃいます", "もうします / もうしあげます", "to say"],
+  ["たべます・のみます", "めしあがります", "いただきます", "to eat / drink"],
+  ["みます", "ごらんに なります", "はいけんします", "to see"],
+  ["しっています", "ごぞんじです", "ぞんじて おります", "to know"],
+  ["もらいます", "—", "いただきます / ちょうだいします", "to receive"],
+  ["くれます", "くださいます", "—", "to give (to me)"],
+];
+
+/** Every other verb (no special keigo verb): お + ます-stem + に なります / します. */
+const regularRuleRow: Row = [
+  "**All other verbs** (まちます, かきます…)",
+  "**お** + ます-stem + **に なります** → おまちに なります",
+  "**お** + ます-stem + **します** → おまちします",
+  "regular rule — no special verb",
+];
+
+/** Not on the program yet — kept at the bottom of the table. */
+const laterRows: Row[] = [
+  ["ききます・たずねます", "—", "うかがいます", "to ask / hear / visit (later)"],
+  ["あいます", "おあいに なります", "おめに かかります", "to meet (later)"],
+  ["あげます", "—", "さしあげます", "to give (to someone) (later)"],
+  ["ねます", "おやすみに なります", "—", "to sleep (later)"],
+];
+
 export const groupsKeigo: Group[] = [
   {
     id: "g-keigo-reference",
@@ -30,28 +62,14 @@ export const groupsKeigo: Group[] = [
             type: "table",
             label: "Special keigo verbs",
             headers: ["Neutral (ます form)", "そんけいご Respectful (あいて・yoso)", "けんじょうご Humble (じぶん・uchi)", "Meaning"],
-            rows: [
-              ["します", "なさいます", "いたします", "to do"],
-              ["いきます", "いらっしゃいます", "まいります", "to go"],
-              ["きます", "いらっしゃいます", "まいります", "to come"],
-              ["います", "いらっしゃいます", "おります", "to be (person)"],
-              ["いいます", "おっしゃいます", "もうします / もうしあげます", "to say"],
-              ["たべます・のみます", "めしあがります", "いただきます", "to eat / drink"],
-              ["みます", "ごらんに なります", "はいけんします", "to see"],
-              ["ききます・たずねます", "—", "うかがいます", "to ask / hear / visit"],
-              ["あいます", "おあいに なります", "おめに かかります", "to meet"],
-              ["しっています", "ごぞんじです", "ぞんじて おります", "to know"],
-              ["もらいます", "—", "いただきます / ちょうだいします", "to receive"],
-              ["あげます", "—", "さしあげます", "to give (to someone)"],
-              ["くれます", "くださいます", "—", "to give (to me)"],
-              ["ねます", "おやすみに なります", "—", "to sleep"],
-            ],
+            rows: [...coreRows, regularRuleRow, ...laterRows],
           },
         ],
         attention: {
           label: "Watch out",
           items: [
             "Who **does the action** decides: the other person / customer / superior → そんけいご · me or my side (my company, my family) → けんじょうご.",
+            "**Verbs with no special form** (まちます, かきます, よみます…): yoso → **お** + ます-stem + **に なります** (おまちに なります) · uchi → **お** + ます-stem + **します** (おまちします).",
             "Never use そんけいご for yourself: ✗ わたしが いらっしゃいます → ✓ わたしが まいります.",
             "いただきます is humble for both **eat / drink** and **receive**.",
             "Talking to an outsider, your own family and boss are uchi too: ははは いえに **おります**.",
@@ -69,5 +87,5 @@ export const groupsKeigo: Group[] = [
 ];
 
 export const allNotionsKeigo: Notion[] = groupsKeigo.flatMap((g) => g.notions);
-export const totalKeigoVerbCount: number =
-  groupsKeigo[0].notions[0].blocks[0].type === "table" ? groupsKeigo[0].notions[0].blocks[0].rows.length : 0;
+/** Special verbs to learn now (the table's top rows). */
+export const totalKeigoVerbCount: number = coreRows.length;
