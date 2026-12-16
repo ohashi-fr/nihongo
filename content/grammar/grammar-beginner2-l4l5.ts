@@ -6,14 +6,16 @@
  * (ために, ように, それで, でも, 〜ば〜ほど, 命令, まま, ということです,
  * ように言う, 〜てほしい, passive verb list).
  *
- * This is its own module / tab: "Beginner 2 · Lessons 4–5".
+ * Shares the "Beginner 2 · Lessons 4–5–6" tab with grammar-beginner2-l6.ts
+ * (文法42–49).
  *
- * Numbering: the 文法ノート numbers for these notions are not in the source
- * (the textbook only labels 受身I/II as 文法30 [B51-I] / 文法31 [B51-II]).
- * So `number` = order within this module (1–12) and `courseNumber` is left
- * unset everywhere — the sidebar badge falls back to `number`. Wire the tab
- * with `numericLinks: false` (1–12 overlap other modules). Slugs prefixed
- * `b2-`, group ids `g-b2-`, helpers suffixed `Beginner2L45`.
+ * Numbering: number = courseNumber = 文法 number from the 期末テスト study list
+ * (受身 30/31, ために 33, それで 34, ように 36, ば〜ほど 37, まま 38, 命令 39,
+ * ように言う 40, てほしい 41). Two exceptions: ということです / って is
+ * 表現32 伝言 (shown as 32), and 疑問詞＋でも has no number on the list — 35 is
+ * inferred from the notebook order (between それで 34 and ように 36).
+ * Tab wired with `numericLinks: false`. Slugs prefixed `b2-`, group ids
+ * `g-b2-`, helpers suffixed `Beginner2L45`.
  *
  * Framing text (objectives, rules, attention, titles, glosses) in English.
  * Japanese in kana, spaced by phrase, as in the other modules.
@@ -41,7 +43,8 @@ export const groupsBeginner2L45: Group[] = [
     title: "The passive — 受身",
     notions: [
       {
-        number: 1,
+        number: 30,
+        courseNumber: 30,
         slug: "b2-ukemi-1",
         sidebarLabel: "Passive I — being done to",
         titleJp: "うけみ（I）",
@@ -147,7 +150,8 @@ export const groupsBeginner2L45: Group[] = [
         ],
       },
       {
-        number: 2,
+        number: 31,
+        courseNumber: 31,
         slug: "b2-ukemi-2",
         sidebarLabel: "Passive II — presenting famous things",
         titleJp: "うけみ（II）ゆうめいな ものを しょうかいする",
@@ -223,7 +227,8 @@ export const groupsBeginner2L45: Group[] = [
     title: "Purpose — ために / ように",
     notions: [
       {
-        number: 3,
+        number: 33,
+        courseNumber: 33,
         slug: "b2-tame-ni",
         sidebarLabel: "In order to / for — tame ni",
         titleJp: "〜ために",
@@ -254,7 +259,8 @@ export const groupsBeginner2L45: Group[] = [
         ],
       },
       {
-        number: 4,
+        number: 36,
+        courseNumber: 36,
         slug: "b2-you-ni",
         sidebarLabel: "So that / so as not to — you ni",
         titleJp: "〜ように ／ 〜ないように",
@@ -311,7 +317,8 @@ export const groupsBeginner2L45: Group[] = [
     title: "Telling others what to do",
     notions: [
       {
-        number: 5,
+        number: 39,
+        courseNumber: 39,
         slug: "b2-meirei",
         sidebarLabel: "Commands — imperative, nasai, na",
         titleJp: "めいれいけい ／ 〜なさい ／ 〜な",
@@ -350,7 +357,8 @@ export const groupsBeginner2L45: Group[] = [
         ],
       },
       {
-        number: 6,
+        number: 40,
+        courseNumber: 40,
         slug: "b2-you-ni-iu",
         sidebarLabel: "Told someone to… — you ni iu",
         titleJp: "〜ように いう",
@@ -406,7 +414,8 @@ export const groupsBeginner2L45: Group[] = [
         ],
       },
       {
-        number: 7,
+        number: 41,
+        courseNumber: 41,
         slug: "b2-te-hoshii",
         sidebarLabel: "I want someone to… — te hoshii",
         titleJp: "〜て ほしい ／ 〜ないで ほしい",
@@ -450,14 +459,24 @@ export const groupsBeginner2L45: Group[] = [
     title: "Passing on what you heard",
     notions: [
       {
-        number: 8,
+        number: 32,
+        courseNumber: 32,
         slug: "b2-to-iu-koto-desu",
-        sidebarLabel: "Passing on a message — to iu koto desu / tte",
-        titleJp: "〜ということです ／ 〜って",
+        sidebarLabel: "Messages — tsutaete kudasai / to iu koto desu / tte",
+        titleJp: "〜と つたえて ください ／ 〜ということです ／ 〜って",
+        titleKanji: "表現32 伝言",
         objective:
-          "Pass on what you heard or were told (“He says he'll come”) — formally with ということです, casually with って.",
-        exampleGloss: "“Tanaka says he'll come tomorrow.” / “Yamada's sick, apparently.”",
+          "Leave a message for someone (“Tell Mari I'll be late”) and pass on what you were told (“He says he'll come”) — formally with ということです, casually with って.",
+        exampleGloss: "“Please tell Mari I'll be a little late.” / “Yamada's sick, apparently.”",
         blocks: [
+          {
+            type: "rule",
+            label: "Leaving a message",
+            lines: [
+              "[person] **に** [message, short form] **と つたえて ください** → マリさん**に** すこし おくれる**と** つたえて ください",
+              "[person] **に** {{verbe:verb dict / ない}} **ように つたえて ください** (an instruction, 文法40) → たなかさん**に** 10じに くる**ように** つたえて ください",
+            ],
+          },
           {
             type: "table",
             label: "Connecting",
@@ -485,12 +504,15 @@ export const groupsBeginner2L45: Group[] = [
         attention: {
           label: "Watch out",
           items: [
+            "The person who gets the message takes **に**, the message takes **と**: マリさん**に** …おくれる**と** つたえて ください.",
             "{{nom:Noun}} / {{naadj:na-adj}}: **だ** before ということです / って (びょうき**だ**って) — but **な** before のです / んだって (びょうき**な**んだって).",
             "**って** = casual “they say / he said” — everywhere in everyday conversation.",
             "Close to the hearsay **そうです** you know: びょうきだ**そうです** ≈ びょうきだ**ということです** (sounds like relaying a message).",
           ],
         },
         examples: [
+          { jp: "マリさんに すこし おくれると つたえて ください。", gloss: "Please tell Mari I'll be a little late." },
+          { jp: "たなかさんに あしたは 10じに くるように つたえて ください。", gloss: "Please tell Tanaka to come at 10 tomorrow." },
           { jp: "たなかさんは あした くる ということです。", gloss: "Tanaka says he'll come tomorrow." },
           { jp: "やまださんは びょうきだ ということです。", gloss: "I'm told Yamada is sick." },
           { jp: "やまださん、びょうきだって。", gloss: "Yamada's sick, apparently. (casual)" },
@@ -510,7 +532,8 @@ export const groupsBeginner2L45: Group[] = [
     title: "Left as it is",
     notions: [
       {
-        number: 9,
+        number: 38,
+        courseNumber: 38,
         slug: "b2-mama",
         sidebarLabel: "Left as it is — mama",
         titleJp: "〜まま",
@@ -561,7 +584,8 @@ export const groupsBeginner2L45: Group[] = [
     title: "The more…, the more…",
     notions: [
       {
-        number: 10,
+        number: 37,
+        courseNumber: 37,
         slug: "b2-ba-hodo",
         sidebarLabel: "The more…, the more… — ba … hodo",
         titleJp: "〜ば 〜ほど",
@@ -611,7 +635,8 @@ export const groupsBeginner2L45: Group[] = [
     title: "And so — cause → result",
     notions: [
       {
-        number: 11,
+        number: 34,
+        courseNumber: 34,
         slug: "b2-sorede",
         sidebarLabel: "And so — sorede",
         titleJp: "せつぞくし「それで」",
@@ -650,7 +675,8 @@ export const groupsBeginner2L45: Group[] = [
     title: "Any- — question word + でも",
     notions: [
       {
-        number: 12,
+        number: 35,
+        courseNumber: 35,
         slug: "b2-nan-demo",
         sidebarLabel: "Anything / anyone — question word + demo",
         titleJp: "ぎもんし ＋ でも",
@@ -708,7 +734,7 @@ export const checklistBeginner2L45: ChecklistSection = {
     "**Commands**: とまれ / たべろ / こい / しろ · softer: ます-stem + **なさい** · don't: dict + **な**.",
     "**ように いう**: A は B に V (dict / ない) ように いいました · passive: ように **いわれました**.",
     "**〜て ほしい**: [person] **に** V-て ほしい (they do it) ≠ V-たい (I do it) ≠ N が ほしい (a thing).",
-    "**ということです / って**: passing on a message · noun / na-adj + **だ**って · explaining: 〜**な**んだって.",
+    "**伝言**: [person]**に** [message]**と** つたえて ください · passing it on: ということです / って · noun / na-adj + **だ**って · explaining: 〜**な**んだって.",
     "**まま**: V-**た** まま / N **の** まま — state left unchanged (つけた まま ねた).",
     "**〜ば〜ほど**: ば-form + dict form + ほど · する-verbs: すれば するほど.",
     "**それで** = cause → result (no request after it) ↔ **そして** = and / and then.",

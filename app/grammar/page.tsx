@@ -7,6 +7,7 @@ import { groupsBeginner1, checklistBeginner1 } from "@/content/grammar/grammar-b
 import { groupsBeginner1B, checklistBeginner1B } from "@/content/grammar/grammar-beginner1-part2";
 import { groupsL4L5, checklistL4L5 } from "@/content/grammar/grammar-l4l5";
 import { groupsBeginner2L45, checklistBeginner2L45 } from "@/content/grammar/grammar-beginner2-l4l5";
+import { groupsBeginner2L6, checklistBeginner2L6 } from "@/content/grammar/grammar-beginner2-l6";
 
 export const metadata: Metadata = {
   title: "Grammar — Nihongo",
@@ -20,13 +21,21 @@ const checklistBeginner2: ChecklistSection = {
   items: [...checklistBeginner1.items, ...checklistBeginner1B.items],
 };
 
+// 文法30–41 (lessons 4–5) + 文法42–49 (end of lesson 5, lesson 6), same pattern.
+const checklistBeginner2L456: ChecklistSection = {
+  ...checklistBeginner2L45,
+  title: "✅ Quick checklist — Beginner 2 · Lessons 4–5–6",
+  sidebarLabel: "✅ Quick checklist (B2 · L4–6)",
+  items: [...checklistBeginner2L45.items, ...checklistBeginner2L6.items],
+};
+
 const modules: GrammarModule[] = [
   {
     id: "b2-l4-l5",
-    tabLabel: "Beginner 2 · Lessons 4–5",
-    subtitleLabel: "Beginner 2 · Lessons 4–5",
-    groups: groupsBeginner2L45,
-    checklist: checklistBeginner2L45,
+    tabLabel: "Beginner 2 · Lessons 4–5–6",
+    subtitleLabel: "Beginner 2 · Lessons 4–5–6",
+    groups: [...groupsBeginner2L45, ...groupsBeginner2L6],
+    checklist: checklistBeginner2L456,
     numericLinks: false,
     quizzes: ["b2l45", "b2l46"],
   },
