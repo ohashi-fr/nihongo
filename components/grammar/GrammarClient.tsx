@@ -8,6 +8,7 @@ import type {
   Notion,
   SocleSection,
 } from "@/content/grammar/grammar-data";
+import type { RecapSection } from "@/content/grammar/grammar-recap";
 import { grammarQuizQuestions } from "@/content/grammar/grammar-quiz";
 import { examQuiz, totalExamBlankCount } from "@/content/grammar/exam-quiz";
 import { trainingQuizLive, totalTrainingQuestionCount } from "@/content/grammar/training-quiz";
@@ -38,7 +39,7 @@ import GrammarQuiz from "./GrammarQuiz";
 import ExamQuiz, { TRAINING_SECTION_LABELS } from "./ExamQuiz";
 import ChallengeQuiz from "./ChallengeQuiz";
 import KimatsuQuiz from "./KimatsuQuiz";
-import { NotionDetail, SocleDetail, ChecklistDetail } from "./GrammarDetail";
+import { NotionDetail, SocleDetail, ChecklistDetail, RecapDetail } from "./GrammarDetail";
 
 /** One level of the Grammar page (e.g. Beginner 1 · Lessons 1–3). */
 export interface GrammarModule {
@@ -50,6 +51,8 @@ export interface GrammarModule {
   groups: Group[];
   /** Omit to hide the checklist entry (e.g. the keigo reference). */
   checklist?: ChecklistSection;
+  /** Static recap cards, one per 文法; takes the checklist's place. */
+  recap?: RecapSection;
   /** Only the L1–L3 module currently has a "short form" primer. */
   socle?: SocleSection;
   /** Whether legacy bare-number links (`?n=12`) may resolve into this
@@ -125,7 +128,8 @@ function findBySlug(modules: GrammarModule[], slug: string) {
 function defaultSelectedId(module: GrammarModule): string {
   if (module.socle) return "socle";
   const first = flatten(module.groups)[0];
-  return first ? first.slug : "checklist";
+  if (first) return first.slug;
+  return module.recap && !module.checklist ? "recap" : "checklist";
 }
 
 /**
@@ -155,7 +159,16 @@ function resolveState(modules: GrammarModule[], searchParams: URLSearchParams) {
 
   if (rawN === "checklist") {
     const active = moduleFromM ?? modules[0];
-    return { module: active, selectedId: "checklist" };
+    // Old checklist links land on the recap where it replaced the checklist.
+    return {
+      module: active,
+      selectedId: active.recap && !active.checklist ? "recap" : "checklist",
+    };
+  }
+
+  if (rawN === "recap") {
+    const active = moduleFromM ?? modules[0];
+    return { module: active, selectedId: active.recap ? "recap" : defaultSelectedId(active) };
   }
 
   if (rawN === "socle") {
@@ -257,6 +270,9 @@ export default function GrammarClient({
     }
     if (selectedId === "checklist" && activeModule.checklist) {
       return <ChecklistDetail checklist={activeModule.checklist} />;
+    }
+    if (selectedId === "recap" && activeModule.recap) {
+      return <RecapDetail recap={activeModule.recap} />;
     }
     if (selectedId === "quiz") {
       const offered = activeModule.quizzes ?? [];
@@ -391,6 +407,7 @@ export default function GrammarClient({
     if (!notion) {
       if (activeModule.socle) return <SocleDetail socle={activeModule.socle} />;
       if (activeModule.checklist) return <ChecklistDetail checklist={activeModule.checklist} />;
+      if (activeModule.recap) return <RecapDetail recap={activeModule.recap} />;
       notion = flatten(activeModule.groups)[0];
       if (!notion) return null;
     }
@@ -428,6 +445,7 @@ export default function GrammarClient({
             groups={activeModule.groups}
             socle={activeModule.socle}
             checklist={activeModule.checklist}
+            recap={activeModule.recap}
             quizzes={activeModule.quizzes ?? []}
             selectedId={selectedId}
             onSelect={handleSelect}

@@ -3,7 +3,8 @@ import type {
   Notion,
   SocleSection,
 } from "@/content/grammar/grammar-data";
-import RichText from "./RichText";
+import type { RecapCard, RecapSection, RecapWordType } from "@/content/grammar/grammar-recap";
+import RichText, { NATURE_PILL_STYLE } from "./RichText";
 import ContentBlocks from "./ContentBlocks";
 import NatureLegend from "./NatureLegend";
 
@@ -77,7 +78,7 @@ export function NotionDetail({
         </div>
       )}
       <h2 className="flex flex-wrap items-baseline gap-2.5 text-xl font-bold text-ink sm:text-2xl">
-        <span className="text-sm font-bold text-muted">{notion.courseNumber ?? notion.number}</span>
+        <span className="text-sm font-bold text-muted">{notion.badge ?? notion.courseNumber ?? notion.number}</span>
         <span className="jp">{notion.titleJp}</span>
         {notion.titleKanji && (
           <span className="jp text-sm font-medium text-muted">{notion.titleKanji}</span>
@@ -140,6 +141,84 @@ export function ChecklistDetail({ checklist }: { checklist: ChecklistSection }) 
           </li>
         ))}
       </ol>
+    </article>
+  );
+}
+
+const RECAP_PILL_STYLE: Record<RecapWordType, string> = {
+  verbe: NATURE_PILL_STYLE.verbe,
+  adj: NATURE_PILL_STYLE.adj,
+  naadj: NATURE_PILL_STYLE.naadj,
+  nom: NATURE_PILL_STYLE.nom,
+  other: "bg-soft text-ink",
+};
+
+function RecapCardView({ card }: { card: RecapCard }) {
+  return (
+    <section className="overflow-hidden rounded-2xl border border-border bg-white [&_strong]:text-accent-700">
+      <header className="flex items-start gap-3 bg-soft px-4 py-3.5 sm:px-5">
+        <span className="jp mt-0.5 flex h-7 min-w-7 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-primary px-2 text-xs font-bold text-white">
+          {card.badge}
+        </span>
+        <div className="min-w-0">
+          <h4 className="jp text-xl font-bold leading-snug text-ink">{card.title}</h4>
+          <p className="mt-0.5 text-sm text-muted">{card.meaning}</p>
+        </div>
+      </header>
+
+      <div className="divide-y divide-dashed divide-border px-4 sm:px-5">
+        {card.rows.map((row, i) => (
+          <div key={i} className="grid gap-x-4 gap-y-1.5 py-3 sm:grid-cols-[7.5rem_1fr]">
+            <div>
+              <span
+                className={`inline-block rounded px-1.5 py-0.5 text-[13px] font-semibold ${RECAP_PILL_STYLE[row.type]}`}
+              >
+                {row.label}
+              </span>
+            </div>
+            <div className="min-w-0">
+              <p className="jp text-[15px] font-semibold leading-relaxed text-ink [&_strong]:font-bold">
+                <RichText text={row.rule} />
+              </p>
+              <p className="jp text-base leading-relaxed text-ink">
+                <RichText text={row.example} />
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="border-t border-border px-4 py-3.5 sm:px-5">
+        <p className="jp text-base leading-relaxed text-ink">{card.example.jp}</p>
+        <p className="mt-0.5 text-sm text-muted">{card.example.gloss}</p>
+        <p className="jp mt-3 rounded bg-accent-50 px-3 py-2 text-sm leading-relaxed text-ink">
+          <strong className="mr-1.5 font-sans font-bold">Trap</strong>
+          <RichText text={card.trap} />
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function RecapDetail({ recap }: { recap: RecapSection }) {
+  return (
+    <article className="max-w-3xl">
+      <h2 className="text-xl font-bold text-ink sm:text-2xl">{recap.title}</h2>
+      <div className="mt-4">
+        <NatureLegend />
+      </div>
+      {recap.lessons.map((lesson) => (
+        <section key={lesson.id} className="mt-10 first-of-type:mt-8">
+          <h3 className="jp border-b border-accent pb-2 text-lg font-bold text-ink">
+            {lesson.title}
+          </h3>
+          <div className="mt-4 space-y-4">
+            {lesson.cards.map((card) => (
+              <RecapCardView key={card.badge} card={card} />
+            ))}
+          </div>
+        </section>
+      ))}
     </article>
   );
 }

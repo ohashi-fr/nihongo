@@ -461,6 +461,7 @@ export const groupsBeginner2L45: Group[] = [
       {
         number: 32,
         courseNumber: 32,
+        badge: "表32",
         slug: "b2-to-iu-koto-desu",
         sidebarLabel: "Messages — tsutaete kudasai / to iu koto desu / tte",
         titleJp: "〜と つたえて ください ／ 〜ということです ／ 〜って",

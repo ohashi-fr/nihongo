@@ -1,6 +1,7 @@
 "use client";
 
 import type { ChecklistSection, Group, SocleSection } from "@/content/grammar/grammar-data";
+import type { RecapSection } from "@/content/grammar/grammar-recap";
 
 type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45" | "b2l46" | "keigo";
 
@@ -8,6 +9,7 @@ type Props = {
   groups: Group[];
   socle?: SocleSection;
   checklist?: ChecklistSection;
+  recap?: RecapSection;
   /** Which "Test yourself" quizzes the active module offers; empty/omit
    * hides the "Test yourself" card entirely. */
   quizzes?: QuizType[];
@@ -187,6 +189,7 @@ export default function GrammarSidebar({
   groups,
   socle,
   checklist,
+  recap,
   quizzes = [],
   selectedId,
   onSelect,
@@ -236,7 +239,7 @@ export default function GrammarSidebar({
                     <NotionCard
                       active={selectedId === id}
                       onClick={() => onSelect(id)}
-                      badge={String(notion.courseNumber ?? notion.number).padStart(2, "0")}
+                      badge={notion.badge ?? String(notion.courseNumber ?? notion.number).padStart(2, "0")}
                       subtitle={jpSubtitle}
                     >
                       {notion.sidebarLabel}
@@ -257,6 +260,18 @@ export default function GrammarSidebar({
             badge="✓"
           >
             {checklist.sidebarLabel}
+          </NotionCard>
+        </div>
+      )}
+
+      {recap && (
+        <div className="mt-6 border-t border-border pt-5">
+          <NotionCard
+            active={selectedId === "recap"}
+            onClick={() => onSelect("recap")}
+            badge="✓"
+          >
+            {recap.sidebarLabel}
           </NotionCard>
         </div>
       )}

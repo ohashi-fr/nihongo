@@ -55,6 +55,8 @@ export interface ExampleLine {
 export interface Notion {
   number: number;
   courseNumber?: number;
+  /** Displayed instead of courseNumber / number when set (e.g. "表32"). */
+  badge?: string;
   slug: string;
   sidebarLabel: string;
   titleJp: string;

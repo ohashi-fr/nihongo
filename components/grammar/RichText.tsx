@@ -11,7 +11,7 @@ import type { WordNature } from "@/content/grammar/grammar-data";
  * See the header comment in grammar-data.ts for the full spec.
  */
 
-const NATURE_PILL_STYLE: Record<WordNature, string> = {
+export const NATURE_PILL_STYLE: Record<WordNature, string> = {
   verbe: "bg-nature-verbeBg text-nature-verbe",
   compteur: "bg-nature-compteurBg text-nature-compteur",
   nom: "bg-nature-nomBg text-nature-nom",
