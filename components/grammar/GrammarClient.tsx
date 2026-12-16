@@ -25,6 +25,10 @@ import {
   beginner2L45Quiz,
   totalBeginner2L45QuestionCount,
 } from "@/content/grammar/beginner2-l4l5-quiz";
+import {
+  beginner2L46ReviewQuiz,
+  totalBeginner2L46ReviewQuestionCount,
+} from "@/content/grammar/beginner2-l46-review-quiz";
 import { keigoUchiYosoQuiz, totalKeigoQuestionCount } from "@/content/keigo/keigo-quiz";
 import SectionHeader from "@/components/ui/SectionHeader";
 import GrammarModuleTabs from "./GrammarModuleTabs";
@@ -58,7 +62,7 @@ export interface GrammarModule {
   quizzes?: QuizType[];
 }
 
-type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45" | "keigo";
+type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45" | "b2l46" | "keigo";
 
 type Props = {
   modules: GrammarModule[];
@@ -81,6 +85,7 @@ const QUIZ_IDS = new Set([
   "quiz-particles",
   "quiz-part2",
   "quiz-b2l45",
+  "quiz-b2l46",
   "quiz-keigo",
 ]);
 const QUIZ_ID_TYPE: Record<string, QuizType> = {
@@ -92,6 +97,7 @@ const QUIZ_ID_TYPE: Record<string, QuizType> = {
   "quiz-particles": "particles",
   "quiz-part2": "part2",
   "quiz-b2l45": "b2l45",
+  "quiz-b2l46": "b2l46",
   "quiz-keigo": "keigo",
 };
 
@@ -264,11 +270,13 @@ export default function GrammarClient({
           onSelectParticles={offered.includes("particles") ? () => handleSelect("quiz-particles") : undefined}
           onSelectPart2={offered.includes("part2") ? () => handleSelect("quiz-part2") : undefined}
           onSelectB2L45={offered.includes("b2l45") ? () => handleSelect("quiz-b2l45") : undefined}
+          onSelectB2L46={offered.includes("b2l46") ? () => handleSelect("quiz-b2l46") : undefined}
           onSelectKeigo={offered.includes("keigo") ? () => handleSelect("quiz-keigo") : undefined}
           keigoQuestionCount={totalKeigoQuestionCount}
           particlesQuestionCount={totalBeginner1ParticleQuestionCount}
           part2QuestionCount={totalBeginner1Part2QuestionCount}
           b2l45QuestionCount={totalBeginner2L45QuestionCount}
+          b2l46QuestionCount={totalBeginner2L46ReviewQuestionCount}
           mcqQuestionCount={grammarQuizQuestions.length}
           examBlankCount={totalExamBlankCount}
           examSectionCount={examQuiz.sections.length}
@@ -354,6 +362,16 @@ export default function GrammarClient({
         <KimatsuQuiz
           quiz={beginner2L45Quiz}
           quizName="Lessons 4–5 review"
+          onExit={() => handleSelect(defaultSelectedId(activeModule))}
+          scrollToTop={scrollDetailToTop}
+        />
+      );
+    }
+    if (selectedId === "quiz-b2l46") {
+      return (
+        <KimatsuQuiz
+          quiz={beginner2L46ReviewQuiz}
+          quizName="Lessons 4–6 review"
           onExit={() => handleSelect(defaultSelectedId(activeModule))}
           scrollToTop={scrollDetailToTop}
         />

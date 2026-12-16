@@ -12,6 +12,8 @@ type Props = {
   part2QuestionCount?: number;
   onSelectB2L45?: () => void;
   b2l45QuestionCount?: number;
+  onSelectB2L46?: () => void;
+  b2l46QuestionCount?: number;
   onSelectKeigo?: () => void;
   keigoQuestionCount?: number;
   mcqQuestionCount?: number;
@@ -53,6 +55,8 @@ export default function QuizChooser({
   part2QuestionCount,
   onSelectB2L45,
   b2l45QuestionCount,
+  onSelectB2L46,
+  b2l46QuestionCount,
   onSelectKeigo,
   keigoQuestionCount,
 }: Props) {
@@ -60,6 +64,7 @@ export default function QuizChooser({
     onSelectParticles,
     onSelectPart2,
     onSelectB2L45,
+    onSelectB2L46,
     onSelectKeigo,
     onSelectMcq,
     onSelectExam,
@@ -230,6 +235,52 @@ export default function QuizChooser({
             <div className="mt-5 flex w-full items-center justify-between border-t border-border pt-4 text-xs">
               <span className="font-medium text-muted">
                 {b2l45QuestionCount} questions
+              </span>
+              <span className="font-semibold text-primary transition group-hover:translate-x-0.5">
+                Start →
+              </span>
+            </div>
+          </button>
+        )}
+
+        {onSelectB2L46 && (
+          <button
+            type="button"
+            onClick={onSelectB2L46}
+            className="card-tile group flex flex-col items-start text-left"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-100">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-6 w-6 text-accent-700"
+                aria-hidden
+              >
+                <path
+                  d="M4 19.5V6a2 2 0 012-2h9l5 5v10.5a2 2 0 01-2 2H6a2 2 0 01-2-2z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M9 13h6M9 16.5h4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+            <h3 className="jp mt-4 text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">
+              4〜6課 まとめ
+            </h3>
+            <h3 className="text-lg font-bold text-ink">Lessons 4–6 review</h3>
+            <p className="mt-1.5 text-sm text-muted">
+              Worksheets: 6課 particles, 表現・副詞, 文法33–49
+            </p>
+            <div className="mt-5 flex w-full items-center justify-between border-t border-border pt-4 text-xs">
+              <span className="font-medium text-muted">
+                {b2l46QuestionCount} questions
               </span>
               <span className="font-semibold text-primary transition group-hover:translate-x-0.5">
                 Start →

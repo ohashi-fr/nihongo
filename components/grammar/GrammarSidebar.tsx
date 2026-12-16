@@ -2,7 +2,7 @@
 
 import type { ChecklistSection, Group, SocleSection } from "@/content/grammar/grammar-data";
 
-type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45" | "keigo";
+type QuizType = "mcq" | "exam" | "training" | "challenge" | "kimatsu" | "particles" | "part2" | "b2l45" | "b2l46" | "keigo";
 
 type Props = {
   groups: Group[];
@@ -25,6 +25,7 @@ const QUIZ_TYPE_LABEL: Record<QuizType, string> = {
   particles: "Particles",
   part2: "文法12–26",
   b2l45: "Lessons 4–5",
+  b2l46: "4〜6課 review",
   keigo: "うち or よそ？ · Uchi vs Yoso",
 };
 
